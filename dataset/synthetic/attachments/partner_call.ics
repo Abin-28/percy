@@ -1,0 +1,11 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Percy//Synthetic//EN
+BEGIN:VEVENT
+UID:partner_call.ics@percy.example
+SUMMARY:Meeting invite: Partner call (Teams) Fri 6 Nov 11:00
+DTSTART:20261106T110000
+DTEND:20261106T114500
+LOCATION:Teams
+END:VEVENT
+END:VCALENDAR

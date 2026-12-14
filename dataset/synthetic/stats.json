@@ -1,0 +1,18 @@
+{
+  "total": 119,
+  "urgent": 27,
+  "action_needed": 44,
+  "fyi": 32,
+  "noise": 16,
+  "with_attachment": 48,
+  "with_pdf": 33,
+  "pdf_rag_required": 32,
+  "pdf_changes_urgency": 9,
+  "with_scheduling": 55,
+  "urgent_and_pdf": 9,
+  "urgent_and_scheduling": 17,
+  "pdf_and_scheduling": 20,
+  "urgent_pdf_scheduling": 8,
+  "phishing_or_threat": 3,
+  "german": 8
+}

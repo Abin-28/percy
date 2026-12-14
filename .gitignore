@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment and secrets
+.env
+.env.*
+*.env
+
+# Real or sensitive email data
+data/real/
+*.eml
+*.msg
+*.mbox
+*.pst
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local model artifacts
+*.gguf
+*.bin
+models/
+
+# Raw Enron corpus download (rebuild dataset/real with dataset/prepare_enron.py)
+dataset/*.tar.gz
+
+# Planning diagrams (Excalidraw source and its PNG export)
+*.excalidraw
+Untitled-2026-10-08-1955.png
