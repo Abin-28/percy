@@ -2,8 +2,8 @@
 macro-F1, and precision/recall of the urgent alert.
 
 Run from this folder:
-    python evaluate.py                                           (real Enron set)
-    python evaluate.py --data ../dataset/synthetic/emails.json      (synthetic hard cases)
+    python evaluate.py                                           (mixed set: 150 real + 50 synthetic)
+    python evaluate.py --data ../dataset/real/emails.json          (real mails only)
     python evaluate.py --model qwen3:4b --limit 20
     python evaluate.py --digest                                  (also print a digest)
 
@@ -34,7 +34,7 @@ def load_all(paths: list[Path]) -> list[dict]:
     emails = []
     for path in paths:
         if not path.exists():
-            raise SystemExit(f"{path} not found. Build it with dataset/prepare_enron.py "
+            raise SystemExit(f"{path} not found. Build it with the scripts in dataset/ "
                              "(see dataset/README.md), or pass another file with --data.")
         mails = load_emails(path)
         skipped = count_unlabelled(path)
@@ -85,6 +85,20 @@ def report(rows: list[dict]) -> dict:
           f"f1 {a['f1']:.2f} ({a['support']} mails should alert)")
     if result["unreadable"]:
         print(f"{result['unreadable']} answer(s) could not be read and count as wrong.")
+
+    # The same scores split by where the mails come from (real Enron vs. synthetic).
+    origins = sorted({r["origin"] for r in rows})
+    if len(origins) > 1:
+        result["by_origin"] = {}
+        for origin in origins:
+            part = [r for r in rows if r["origin"] == origin]
+            alert = binary_scores([r["alert_expected"] for r in part],
+                                  [r["got"] == "urgent" for r in part])
+            acc = accuracy([r["label"] for r in part], [r["got"] for r in part])
+            result["by_origin"][origin] = {"mails": len(part), "accuracy": acc, "alert": alert}
+            print(f"  {origin:<10} {len(part):>4} mails | accuracy {acc:.2f} | urgent alerts: "
+                  f"precision {alert['precision']:.2f}, recall {alert['recall']:.2f} "
+                  f"({alert['support']} should alert)")
     return result
 
 
@@ -113,7 +127,8 @@ def main() -> None:
     out_file = RESULTS_DIR / f"eval_{args.model.replace(':', '_').replace('/', '_')}_{data_tag}.json"
     out_file.write_text(json.dumps({
         "model": args.model, "data": [str(p) for p in args.data], **result,
-        "rows": [{k: r[k] for k in ("id", "label", "got", "reason", "seconds")} for r in rows],
+        "rows": [{k: r[k] for k in ("id", "origin", "label", "got", "reason", "seconds")}
+                 for r in rows],
     }, indent=2), encoding="utf-8")
     print(f"\nSaved: {out_file}")
 

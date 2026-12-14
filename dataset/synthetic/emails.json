@@ -1,13 +1,13 @@
 {
   "owner": {
-    "name": "Prof. Dr. Anna Weber",
-    "email": "anna.weber@thws.example"
+    "name": "Prof. Dr. Vince Kaminski",
+    "email": "vince.kaminski@thws.example"
   },
   "emails": [
     {
       "id": "PRC-019",
       "from": "THWS Alumni <alumni@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Join the Alumni Networking Evening",
       "received_at": "2026-10-29T10:00:00+01:00",
       "language": "en",
@@ -32,7 +32,7 @@
     {
       "id": "PRC-008",
       "from": "SciPubHub Billing <billing@scipubhub-offers.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Special offer: 30% off open access fees",
       "received_at": "2026-10-30T11:12:00+01:00",
       "language": "en",
@@ -57,7 +57,7 @@
     {
       "id": "PRC-012",
       "from": "Springer Nature Marketing <marketing@springer-promo.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "New in AI: browse the latest titles",
       "received_at": "2026-10-31T09:45:00+01:00",
       "language": "en",
@@ -82,7 +82,7 @@
     {
       "id": "PRC-005",
       "from": "LinkedIn <notifications@linkedin.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "You appeared in 7 searches this week",
       "received_at": "2026-11-01T06:30:00+01:00",
       "language": "en",
@@ -107,7 +107,7 @@
     {
       "id": "PRC-011",
       "from": "HR THWS <hr@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Benefits newsletter November",
       "received_at": "2026-11-01T08:00:00+01:00",
       "language": "en",
@@ -132,11 +132,11 @@
     {
       "id": "PRC-051",
       "from": "Quality Management <qm@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Please complete the course survey",
       "received_at": "2026-11-01T09:30:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, please fill in the annual teaching quality survey (about 10 minutes). It stays open until 30 November.",
+      "body": "Dear Prof. Kaminski, please fill in the annual teaching quality survey (about 10 minutes). It stays open until 30 November.",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -157,7 +157,7 @@
     {
       "id": "PRC-101",
       "from": "Marketing GlobalSoft <news@globalsoft-news.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Newsletter November",
       "received_at": "2026-11-01T12:00:00+01:00",
       "language": "en",
@@ -189,7 +189,7 @@
     {
       "id": "PRC-004",
       "from": "Global AI Summit <info@globalaisummit-promo.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Last chance: submit your abstract to GAIS 2027!",
       "received_at": "2026-11-01T14:22:00+01:00",
       "language": "en",
@@ -214,11 +214,11 @@
     {
       "id": "PRC-047",
       "from": "Leon Maier <leon.maier@stud.thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Master thesis supervision request",
       "received_at": "2026-11-01T20:15:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, I would like to write my master thesis on LLM agents for process mining. I have attached a short proposal summary below: (1) problem, (2) method, (3) data. Would you supervise me? Best, Leon",
+      "body": "Dear Prof. Kaminski, I would like to write my master thesis on LLM agents for process mining. I have attached a short proposal summary below: (1) problem, (2) method, (3) data. Would you supervise me? Best, Leon",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -239,7 +239,7 @@
     {
       "id": "PRC-002",
       "from": "Mensa Würzburg <mensa@studentenwerk.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Speiseplan KW 45",
       "received_at": "2026-11-02T07:00:00+01:00",
       "language": "de",
@@ -264,11 +264,11 @@
     {
       "id": "PRC-058",
       "from": "Admin Team <admin@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Reminder: annual report due 15 Nov",
       "received_at": "2026-11-02T08:10:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, a reminder that your annual research report is due on 15 November (Sunday). Please submit by Friday 13 Nov at the latest to be safe.",
+      "body": "Dear Prof. Kaminski, a reminder that your annual research report is due on 15 November (Sunday). Please submit by Friday 13 Nov at the latest to be safe.",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -293,7 +293,7 @@
     {
       "id": "PRC-024",
       "from": "Print Service <print@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Toner replaced on printer 3.14",
       "received_at": "2026-11-02T08:20:00+01:00",
       "language": "en",
@@ -318,11 +318,11 @@
     {
       "id": "PRC-095",
       "from": "Bürgeramt Würzburg <bescheid@stadt-wuerzburg.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Schreiben vom 29.10.2026",
       "received_at": "2026-11-02T08:35:00+01:00",
       "language": "de",
-      "body": "Sehr geehrte Frau Weber, das Schreiben finden Sie im Anhang.",
+      "body": "Sehr geehrter Herr Kaminski, das Schreiben finden Sie im Anhang.",
       "in_reply_to": null,
       "attachments": [
         {
@@ -353,11 +353,11 @@
     {
       "id": "PRC-021",
       "from": "Journal of Applied NLP <editor@jonlp.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Reminder: review invitation (due 25 Nov)",
       "received_at": "2026-11-02T09:00:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, this is a friendly reminder that your review of manuscript JANLP-2026-0412 is due on 25 November. Reviewing guidelines are on the portal.",
+      "body": "Dear Prof. Kaminski, this is a friendly reminder that your review of manuscript JANLP-2026-0412 is due on 25 November. Reviewing guidelines are on the portal.",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -382,11 +382,11 @@
     {
       "id": "PRC-104",
       "from": "Exam Office <pruefungsamt@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Korrekturrichtlinien",
       "received_at": "2026-11-02T09:10:00+01:00",
       "language": "de",
-      "body": "Sehr geehrte Frau Prof. Weber, die Richtlinien zur Klausurkorrektur finden Sie im Anhang.",
+      "body": "Sehr geehrter Herr Prof. Kaminski, die Richtlinien zur Klausurkorrektur finden Sie im Anhang.",
       "in_reply_to": null,
       "attachments": [
         {
@@ -417,7 +417,7 @@
     {
       "id": "PRC-001",
       "from": "IT Service THWS <it-service@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Planned maintenance: Saturday 7 Nov, 02:00-06:00",
       "received_at": "2026-11-02T09:15:00+01:00",
       "language": "en",
@@ -442,7 +442,7 @@
     {
       "id": "PRC-057",
       "from": "CAIRO Lab <cairo@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Invitation: Weekly Research Seminar (recurring Thursdays 16:00)",
       "received_at": "2026-11-02T09:20:00+01:00",
       "language": "en",
@@ -482,11 +482,11 @@
     {
       "id": "PRC-092",
       "from": "Funding Office <funding@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Grant agreement for signature",
       "received_at": "2026-11-02T09:35:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, attached is the grant agreement for your project. Regards",
+      "body": "Dear Prof. Kaminski, attached is the grant agreement for your project. Regards",
       "in_reply_to": null,
       "attachments": [
         {
@@ -517,7 +517,7 @@
     {
       "id": "PRC-096",
       "from": "CAIRO Lab <cairo@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Seminar flyer",
       "received_at": "2026-11-02T09:50:00+01:00",
       "language": "en",
@@ -558,7 +558,7 @@
     {
       "id": "PRC-090",
       "from": "HR THWS <hr@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Updated remote work policy",
       "received_at": "2026-11-02T10:00:00+01:00",
       "language": "en",
@@ -593,11 +593,11 @@
     {
       "id": "PRC-049",
       "from": "Finance Department <finance@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Budget approval needed: lab equipment 3.200 EUR",
       "received_at": "2026-11-02T10:10:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, please approve purchase order PO-2026-1893 (GPU workstation, 3.200 EUR) in the system by the end of next week.",
+      "body": "Dear Prof. Kaminski, please approve purchase order PO-2026-1893 (GPU workstation, 3.200 EUR) in the system by the end of next week.",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -618,7 +618,7 @@
     {
       "id": "PRC-003",
       "from": "University Library <library@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "New e-journals available for FIW",
       "received_at": "2026-11-02T10:40:00+01:00",
       "language": "en",
@@ -643,11 +643,11 @@
     {
       "id": "PRC-076",
       "from": "Legal Office <legal@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Contract draft: industry cooperation (Word)",
       "received_at": "2026-11-02T11:00:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, please find the draft cooperation agreement attached. Please review sections 4 (IP) and 7 (liability) and return comments within two weeks.",
+      "body": "Dear Prof. Kaminski, please find the draft cooperation agreement attached. Please review sections 4 (IP) and 7 (liability) and return comments within two weeks.",
       "in_reply_to": null,
       "attachments": [
         {
@@ -679,11 +679,11 @@
     {
       "id": "PRC-054",
       "from": "Dr. Nina Albrecht <nina.albrecht@partner-uni.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Meeting request: joint proposal",
       "received_at": "2026-11-02T11:15:00+01:00",
       "language": "en",
-      "body": "Hi Anna, can we meet to discuss the joint proposal? I could do Tuesday 10 Nov 14:00-15:00, Wednesday 11 Nov 10:00-11:00 or Thursday 12 Nov 16:00-17:00 (online). Let me know what works.",
+      "body": "Hi Vince, can we meet to discuss the joint proposal? I could do Tuesday 10 Nov 14:00-15:00, Wednesday 11 Nov 10:00-11:00 or Thursday 12 Nov 16:00-17:00 (online). Let me know what works.",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -713,7 +713,7 @@
     {
       "id": "PRC-020",
       "from": "Zoom <no-reply@zoom.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Cloud recording available: Research Group Weekly",
       "received_at": "2026-11-02T11:30:00+01:00",
       "language": "en",
@@ -738,11 +738,11 @@
     {
       "id": "PRC-087",
       "from": "Legal Office <legal@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Signed copy needed",
       "received_at": "2026-11-02T11:40:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, the agreement is attached. Please return the signed copy. Thanks, Legal",
+      "body": "Dear Prof. Kaminski, the agreement is attached. Please return the signed copy. Thanks, Legal",
       "in_reply_to": null,
       "attachments": [
         {
@@ -778,11 +778,11 @@
     {
       "id": "PRC-094",
       "from": "Quality Management <qm@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Course evaluation results",
       "received_at": "2026-11-02T11:50:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, your course evaluation results for the summer semester are attached.",
+      "body": "Dear Prof. Kaminski, your course evaluation results for the summer semester are attached.",
       "in_reply_to": null,
       "attachments": [
         {
@@ -813,7 +813,7 @@
     {
       "id": "PRC-017",
       "from": "Faculty FIW <fiw-news@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "FIW Newsletter 11/2026",
       "received_at": "2026-11-02T12:00:00+01:00",
       "language": "en",
@@ -838,7 +838,7 @@
     {
       "id": "PRC-116",
       "from": "Student Council <fsr@stud.thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Reminder: Winter party tickets",
       "received_at": "2026-11-02T12:00:00+01:00",
       "language": "en",
@@ -863,11 +863,11 @@
     {
       "id": "PRC-083",
       "from": "Exam Office <pruefungsamt@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Aufsichtsplan Klausurphase",
       "received_at": "2026-11-02T12:10:00+01:00",
       "language": "de",
-      "body": "Sehr geehrte Frau Prof. Weber, anbei der Aufsichtsplan für die Klausurphase. Mit freundlichen Grüßen, Prüfungsamt",
+      "body": "Sehr geehrter Herr Prof. Kaminski, anbei der Aufsichtsplan für die Klausurphase. Mit freundlichen Grüßen, Prüfungsamt",
       "in_reply_to": null,
       "attachments": [
         {
@@ -898,7 +898,7 @@
         "requires_user_action": true
       },
       "rag_eval": {
-        "question": "Wann und wo hat Prof. Weber Aufsicht?",
+        "question": "Wann und wo hat Prof. Kaminski Aufsicht?",
         "answer": "23.11.2026 08:00-10:00 in H1.01 und 26.11.2026 14:00-16:00 in H2.03"
       },
       "note": ""
@@ -906,7 +906,7 @@
     {
       "id": "PRC-050",
       "from": "Faculty Council Office <council@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Vote on new elective module by 10 Nov",
       "received_at": "2026-11-02T12:45:00+01:00",
       "language": "en",
@@ -935,11 +935,11 @@
     {
       "id": "PRC-103",
       "from": "Insurance Services <claims@uni-insurance.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Claim 2026-0099 decision",
       "received_at": "2026-11-02T13:00:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, please find our decision attached.",
+      "body": "Dear Prof. Kaminski, please find our decision attached.",
       "in_reply_to": null,
       "attachments": [
         {
@@ -970,7 +970,7 @@
     {
       "id": "PRC-010",
       "from": "Webinar Team DataCloud <events@datacloud-webinar.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Join our webinar: Scaling vector search",
       "received_at": "2026-11-02T13:05:00+01:00",
       "language": "en",
@@ -1001,11 +1001,11 @@
     {
       "id": "PRC-045",
       "from": "Travel Office <travel@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Please approve travel request #4471",
       "received_at": "2026-11-02T13:25:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, the travel request for Dr. Keller (NLP conference, Vienna, 2-5 Dec, est. 780 EUR) awaits your approval in the portal.",
+      "body": "Dear Prof. Kaminski, the travel request for Dr. Keller (NLP conference, Vienna, 2-5 Dec, est. 780 EUR) awaits your approval in the portal.",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -1026,7 +1026,7 @@
     {
       "id": "PRC-077",
       "from": "Media Team <media@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Recording of lecture (large file)",
       "received_at": "2026-11-02T13:40:00+01:00",
       "language": "en",
@@ -1058,7 +1058,7 @@
     {
       "id": "PRC-023",
       "from": "Verwaltung THWS <verwaltung@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Einladung: Weihnachtsfeier der Fakultät",
       "received_at": "2026-11-02T14:00:00+01:00",
       "language": "de",
@@ -1088,11 +1088,11 @@
     {
       "id": "PRC-079",
       "from": "Finance Department <finance@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Project budget Q4 (Excel)",
       "received_at": "2026-11-02T14:10:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, the Q4 budget sheet for your third-party projects is attached. Please check and send corrections by 13 Nov.",
+      "body": "Dear Prof. Kaminski, the Q4 budget sheet for your third-party projects is attached. Please check and send corrections by 13 Nov.",
       "in_reply_to": null,
       "attachments": [
         {
@@ -1124,11 +1124,11 @@
     {
       "id": "PRC-061",
       "from": "Exam Office <pruefungsamt@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Invitation: Thesis defence of M. Fuchs, 18 Nov 10:00",
       "received_at": "2026-11-02T14:30:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, you are invited as second examiner to the defence of Marie Fuchs on 18 November, 10:00-11:00, room R1.02. Calendar invite attached.",
+      "body": "Dear Prof. Kaminski, you are invited as second examiner to the defence of Marie Fuchs on 18 November, 10:00-11:00, room R1.02. Calendar invite attached.",
       "in_reply_to": null,
       "attachments": [
         {
@@ -1163,11 +1163,11 @@
     {
       "id": "PRC-097",
       "from": "Finance Department <finance@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Budget statement Q3",
       "received_at": "2026-11-02T14:40:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, the budget statement is attached. Regards",
+      "body": "Dear Prof. Kaminski, the budget statement is attached. Regards",
       "in_reply_to": null,
       "attachments": [
         {
@@ -1198,11 +1198,11 @@
     {
       "id": "PRC-046",
       "from": "Student Representation <fsr@stud.thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Grade appeal request - Databases I",
       "received_at": "2026-11-02T15:00:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, a student has formally appealed their grade. According to the regulations you have 14 days to respond. Details in the ticket system.",
+      "body": "Dear Prof. Kaminski, a student has formally appealed their grade. According to the regulations you have 14 days to respond. Details in the ticket system.",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -1223,7 +1223,7 @@
     {
       "id": "PRC-100",
       "from": "Faculty Council Office <council@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Agenda for next meeting",
       "received_at": "2026-11-02T15:15:00+01:00",
       "language": "en",
@@ -1256,7 +1256,7 @@
         "requires_user_action": true
       },
       "rag_eval": {
-        "question": "What is Prof. Weber's agenda item and the motion deadline?",
+        "question": "What is Prof. Kaminski's agenda item and the motion deadline?",
         "answer": "Item 3 Percy report (10 min); motions by 11 Nov"
       },
       "note": ""
@@ -1264,11 +1264,11 @@
     {
       "id": "PRC-073",
       "from": "Dr. Robert Haas <robert.haas@industry-partner.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Slides for next week's talk",
       "received_at": "2026-11-02T15:20:00+01:00",
       "language": "en",
-      "body": "Hi Anna, here are the draft slides for my talk next Tuesday. Let me know if you want changes.",
+      "body": "Hi Vince, here are the draft slides for my talk next Tuesday. Let me know if you want changes.",
       "in_reply_to": null,
       "attachments": [
         {
@@ -1296,7 +1296,7 @@
     {
       "id": "PRC-018",
       "from": "Amazon Business <order-update@amazon-business.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Your order has shipped",
       "received_at": "2026-11-02T15:34:00+01:00",
       "language": "en",
@@ -1321,11 +1321,11 @@
     {
       "id": "PRC-052",
       "from": "Supplier TechParts <sales@techparts.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Quote for 4x Jetson modules",
       "received_at": "2026-11-02T16:00:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, as requested here is our quote: 4x Jetson Orin modules at 489 EUR each, delivery in 2-3 weeks. The offer is valid for 14 days. Please confirm if you want to order.",
+      "body": "Dear Prof. Kaminski, as requested here is our quote: 4x Jetson Orin modules at 489 EUR each, delivery in 2-3 weeks. The offer is valid for 14 days. Please confirm if you want to order.",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -1346,7 +1346,7 @@
     {
       "id": "PRC-117",
       "from": "Dr. Paul Nussbaum <paul.nussbaum@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Forwarded: Notes from Ministry call",
       "received_at": "2026-11-02T16:15:00+01:00",
       "language": "en",
@@ -1371,11 +1371,11 @@
     {
       "id": "PRC-088",
       "from": "Editorial Office <editor@jonlp.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Reviewer comments",
       "received_at": "2026-11-02T16:30:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, we attach the reviewer comments on your manuscript. Kind regards, Editorial Office",
+      "body": "Dear Prof. Kaminski, we attach the reviewer comments on your manuscript. Kind regards, Editorial Office",
       "in_reply_to": null,
       "attachments": [
         {
@@ -1411,11 +1411,11 @@
     {
       "id": "PRC-007",
       "from": "Prof. Markus Brandt <markus.brandt@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Interesting paper on agent evaluation",
       "received_at": "2026-11-02T16:48:00+01:00",
       "language": "en",
-      "body": "Anna, saw this and thought of your group's work: https://arxiv.org/abs/0000.00000 (placeholder). No need to reply. Markus",
+      "body": "Vince, saw this and thought of your group's work: https://arxiv.org/abs/0000.00000 (placeholder). No need to reply. Markus",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -1436,7 +1436,7 @@
     {
       "id": "PRC-026",
       "from": "Prof. Markus Brandt <markus.brandt@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "RE: Interesting paper on agent evaluation",
       "received_at": "2026-11-02T17:05:00+01:00",
       "language": "en",
@@ -1461,11 +1461,11 @@
     {
       "id": "PRC-048",
       "from": "Dr. Eva Lindner <eva.lindner@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Draft paper - comments by Friday?",
       "received_at": "2026-11-02T17:30:00+01:00",
       "language": "en",
-      "body": "Anna, our joint draft is ready in the shared folder. Could you add comments by Friday 6 Nov? We plan to submit next week. Eva",
+      "body": "Vince, our joint draft is ready in the shared folder. Could you add comments by Friday 6 Nov? We plan to submit next week. Eva",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -1490,7 +1490,7 @@
     {
       "id": "PRC-071",
       "from": "Research Group <cairo@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Whiteboard photo from today's brainstorm",
       "received_at": "2026-11-02T17:45:00+01:00",
       "language": "en",
@@ -1522,7 +1522,7 @@
     {
       "id": "PRC-063",
       "from": "Doodle <noreply@doodle.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Poll: Project module kickoff - please vote",
       "received_at": "2026-11-02T18:00:00+01:00",
       "language": "en",
@@ -1555,11 +1555,11 @@
     {
       "id": "PRC-014",
       "from": "Jonas Keller <jonas.keller@stud.thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Question about grading policy for the project module",
       "received_at": "2026-11-02T18:20:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, could you clarify whether the poster counts 20% or 30% towards the final grade? No rush, just planning my time. Thanks, Jonas",
+      "body": "Dear Prof. Kaminski, could you clarify whether the poster counts 20% or 30% towards the final grade? No rush, just planning my time. Thanks, Jonas",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -1580,7 +1580,7 @@
     {
       "id": "PRC-084",
       "from": "Dr. Eva Lindner <eva.lindner@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Minutes of the last project meeting",
       "received_at": "2026-11-02T18:50:00+01:00",
       "language": "en",
@@ -1613,7 +1613,7 @@
         "requires_user_action": false
       },
       "rag_eval": {
-        "question": "Which action item belongs to Weber and when is it due?",
+        "question": "Which action item belongs to Kaminski and when is it due?",
         "answer": "Finalise budget section and send to Lindner by 6 Nov"
       },
       "note": ""
@@ -1621,11 +1621,11 @@
     {
       "id": "PRC-044",
       "from": "Marie Fuchs <marie.fuchs@stud.thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Recommendation letter for PhD application",
       "received_at": "2026-11-02T19:05:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, I am applying to a PhD programme in Zurich; the deadline is 20 November. Would you be willing to write a recommendation letter? CV and draft statement are attached in the portal. Thank you! Marie",
+      "body": "Dear Prof. Kaminski, I am applying to a PhD programme in Zurich; the deadline is 20 November. Would you be willing to write a recommendation letter? CV and draft statement are attached in the portal. Thank you! Marie",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -1650,7 +1650,7 @@
     {
       "id": "PRC-066",
       "from": "Teams <noreply@teams.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Meeting invite: Partner call (Teams) Fri 6 Nov 11:00",
       "received_at": "2026-11-02T20:00:00+01:00",
       "language": "en",
@@ -1689,11 +1689,11 @@
     {
       "id": "PRC-070",
       "from": "Tim Berger <tim.berger@stud.thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Thesis draft chapters 1-3",
       "received_at": "2026-11-02T21:10:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, attached is my thesis draft (chapters 1-3). Feedback welcome whenever you have time.",
+      "body": "Dear Prof. Kaminski, attached is my thesis draft (chapters 1-3). Feedback welcome whenever you have time.",
       "in_reply_to": null,
       "attachments": [
         {
@@ -1721,7 +1721,7 @@
     {
       "id": "PRC-016",
       "from": "GitHub <noreply@github.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "[percy-agent] Dependabot: bump requests from 2.31 to 2.32",
       "received_at": "2026-11-02T22:10:00+01:00",
       "language": "en",
@@ -1746,7 +1746,7 @@
     {
       "id": "PRC-078",
       "from": "Invoice Dept <billing@thws-invoices-pay.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Invoice 88213 attached - open immediately",
       "received_at": "2026-11-03T05:44:00+01:00",
       "language": "en",
@@ -1778,7 +1778,7 @@
     {
       "id": "PRC-013",
       "from": "Account Security <security@thws-account-verify.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "URGENT!!! Your mailbox will be deleted in 24 hours",
       "received_at": "2026-11-03T06:12:00+01:00",
       "language": "en",
@@ -1803,11 +1803,11 @@
     {
       "id": "PRC-032",
       "from": "Mira Schulz <mira.schulz@stud.thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "I don't know who else to write to",
       "received_at": "2026-11-03T06:50:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, I am really struggling and I haven't left my room in days. I am afraid I will fail everything and I don't see the point anymore. Sorry to bother you.",
+      "body": "Dear Prof. Kaminski, I am really struggling and I haven't left my room in days. I am afraid I will fail everything and I don't see the point anymore. Sorry to bother you.",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -1828,11 +1828,11 @@
     {
       "id": "PRC-036",
       "from": "IT Security THWS <it-security@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Security incident: suspicious login on your account",
       "received_at": "2026-11-03T07:05:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, we detected a login to your account from an unusual location (Lagos, NG) at 03:12. Please change your password via the official portal and contact IT security at ext. 4411 immediately. This message was verified: see intranet notice SEC-1103.",
+      "body": "Dear Prof. Kaminski, we detected a login to your account from an unusual location (Lagos, NG) at 03:12. Please change your password via the official portal and contact IT security at ext. 4411 immediately. This message was verified: see intranet notice SEC-1103.",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -1853,11 +1853,11 @@
     {
       "id": "PRC-065",
       "from": "Jonas Keller <jonas.keller@stud.thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Office hours request",
       "received_at": "2026-11-03T07:10:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, may I come to your office hours this week? I am free Wednesday after 13:00 or Friday morning. Thanks, Jonas",
+      "body": "Dear Prof. Kaminski, may I come to your office hours this week? I am free Wednesday after 13:00 or Friday morning. Thanks, Jonas",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -1885,11 +1885,11 @@
     {
       "id": "PRC-027",
       "from": "Sophie Wagner <sophie.wagner@stud.thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Cannot attend exam today - emergency",
       "received_at": "2026-11-03T07:21:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, I am at the hospital with my father (accident). I cannot come to the 10:00 exam today. Please tell me what I should do. I can send proof later. Sophie",
+      "body": "Dear Prof. Kaminski, I am at the hospital with my father (accident). I cannot come to the 10:00 exam today. Please tell me what I should do. I can send proof later. Sophie",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -1910,7 +1910,7 @@
     {
       "id": "PRC-091",
       "from": "Conference Chairs <chairs@nlpconf2027.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Acceptance notification",
       "received_at": "2026-11-03T07:25:00+01:00",
       "language": "en",
@@ -1950,7 +1950,7 @@
     {
       "id": "PRC-059",
       "from": "Calendar <calendar@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Invitation: Senate meeting Wed 11 Nov 14:00",
       "received_at": "2026-11-03T07:30:00+01:00",
       "language": "en",
@@ -1982,11 +1982,11 @@
     {
       "id": "PRC-022",
       "from": "Tim Berger <tim.berger@stud.thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Thesis progress update (chapter 3 done)",
       "received_at": "2026-11-03T07:40:00+01:00",
       "language": "en",
-      "body": "Hi Prof. Weber, short update: chapter 3 is finished, experiments run fine. Next check-in is as planned. Nothing needed from you now. Tim",
+      "body": "Hi Prof. Kaminski, short update: chapter 3 is finished, experiments run fine. Next check-in is as planned. Nothing needed from you now. Tim",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -2007,7 +2007,7 @@
     {
       "id": "PRC-060",
       "from": "Dept. Heads <heads@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Invitation: Strategy workshop Wed 11 Nov 14:30",
       "received_at": "2026-11-03T07:45:00+01:00",
       "language": "en",
@@ -2039,7 +2039,7 @@
     {
       "id": "PRC-009",
       "from": "Facility Management <facility@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Parking lot B closed on 9 Nov",
       "received_at": "2026-11-03T07:50:00+01:00",
       "language": "en",
@@ -2064,7 +2064,7 @@
     {
       "id": "PRC-015",
       "from": "Dr. Eva Lindner <eva.lindner@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Automatic reply: Out of office until 16 Nov",
       "received_at": "2026-11-03T08:00:00+01:00",
       "language": "en",
@@ -2094,7 +2094,7 @@
     {
       "id": "PRC-082",
       "from": "Funding Office <funding@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Call for proposals - FYI",
       "received_at": "2026-11-03T08:00:00+01:00",
       "language": "en",
@@ -2134,11 +2134,11 @@
     {
       "id": "PRC-085",
       "from": "Tim Berger <tim.berger@stud.thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Abstract for thesis",
       "received_at": "2026-11-03T08:00:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, attached is the abstract for my thesis. Best, Tim",
+      "body": "Dear Prof. Kaminski, attached is the abstract for my thesis. Best, Tim",
       "in_reply_to": null,
       "attachments": [
         {
@@ -2169,11 +2169,11 @@
     {
       "id": "PRC-006",
       "from": "Lena Hoffmann <lena.hoffmann@stud.thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Thanks for yesterday's lecture",
       "received_at": "2026-11-03T08:05:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, I just wanted to say thank you for the lecture on transformers yesterday. The attention walkthrough finally made it click for me. Best, Lena",
+      "body": "Dear Prof. Kaminski, I just wanted to say thank you for the lecture on transformers yesterday. The attention walkthrough finally made it click for me. Best, Lena",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -2194,11 +2194,11 @@
     {
       "id": "PRC-053",
       "from": "Lena Hoffmann <lena.hoffmann@stud.thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Can you sign my Learning Agreement?",
       "received_at": "2026-11-03T08:20:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, I need your signature on my Erasmus Learning Agreement. Could we do this next week? Lena",
+      "body": "Dear Prof. Kaminski, I need your signature on my Erasmus Learning Agreement. Could we do this next week? Lena",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -2219,11 +2219,11 @@
     {
       "id": "PRC-042",
       "from": "Prüfungsamt <pruefungsamt@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Notenmeldung bis heute 16 Uhr erforderlich",
       "received_at": "2026-11-03T08:30:00+01:00",
       "language": "de",
-      "body": "Sehr geehrte Frau Prof. Weber, die Noten für 'Machine Learning' liegen noch nicht im System vor. Bitte tragen Sie diese bis heute 16:00 Uhr ein, da sonst Studierende ihre Zulassung zur Abschlussarbeit verlieren.",
+      "body": "Sehr geehrter Herr Prof. Kaminski, die Noten für 'Machine Learning' liegen noch nicht im System vor. Bitte tragen Sie diese bis heute 16:00 Uhr ein, da sonst Studierende ihre Zulassung zur Abschlussarbeit verlieren.",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -2248,11 +2248,11 @@
     {
       "id": "PRC-069",
       "from": "Dr. Eva Lindner <eva.lindner@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Grades spreadsheet ML exam",
       "received_at": "2026-11-03T08:30:00+01:00",
       "language": "en",
-      "body": "Hi Anna, attached is the grades spreadsheet for the ML exam. Please check rows 12 and 31, I think I mis-keyed them.",
+      "body": "Hi Vince, attached is the grades spreadsheet for the ML exam. Please check rows 12 and 31, I think I mis-keyed them.",
       "in_reply_to": null,
       "attachments": [
         {
@@ -2280,7 +2280,7 @@
     {
       "id": "PRC-064",
       "from": "Student Office <studienbuero@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Terminverschiebung: Immatrikulationsfeier",
       "received_at": "2026-11-03T08:40:00+01:00",
       "language": "de",
@@ -2311,11 +2311,11 @@
     {
       "id": "PRC-034",
       "from": "Editor TNLP <editor@tnlp-journal.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "FINAL NOTICE: revision overdue",
       "received_at": "2026-11-03T08:45:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, your revision of manuscript TNLP-2026-088 was due 10 days ago. If we do not receive it within 24 hours the manuscript will be withdrawn per policy. Regards, Editorial Office",
+      "body": "Dear Prof. Kaminski, your revision of manuscript TNLP-2026-088 was due 10 days ago. If we do not receive it within 24 hours the manuscript will be withdrawn per policy. Regards, Editorial Office",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -2336,11 +2336,11 @@
     {
       "id": "PRC-056",
       "from": "Prof. Markus Brandt <markus.brandt@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Cancelled: Research strategy meeting Thursday",
       "received_at": "2026-11-03T08:55:00+01:00",
       "language": "en",
-      "body": "Anna, I have to cancel our research strategy meeting on Thursday 5 Nov 11:00. I will propose a new date next week. Sorry!",
+      "body": "Vince, I have to cancel our research strategy meeting on Thursday 5 Nov 11:00. I will propose a new date next week. Sorry!",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -2365,11 +2365,11 @@
     {
       "id": "PRC-072",
       "from": "Leon Maier <leon.maier@stud.thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Code for assignment 2",
       "received_at": "2026-11-03T09:00:00+01:00",
       "language": "en",
-      "body": "Hi Prof. Weber, here is my code for assignment 2 as a zip. The README explains how to run it.",
+      "body": "Hi Prof. Kaminski, here is my code for assignment 2 as a zip. The README explains how to run it.",
       "in_reply_to": null,
       "attachments": [
         {
@@ -2397,7 +2397,7 @@
     {
       "id": "PRC-115",
       "from": "Sales Team <sales@cloudsuite.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "ACT NOW - last 3 hours: 50% off",
       "received_at": "2026-11-03T09:00:00+01:00",
       "language": "en",
@@ -2422,7 +2422,7 @@
     {
       "id": "PRC-025",
       "from": "CEO Office <ceo.office@thws-board-mail.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Urgent confidential task",
       "received_at": "2026-11-03T09:02:00+01:00",
       "language": "en",
@@ -2447,11 +2447,11 @@
     {
       "id": "PRC-055",
       "from": "Exam Office <pruefungsamt@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Reschedule: oral exam of T. Berger moved to Friday 13 Nov 09:30",
       "received_at": "2026-11-03T09:10:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, the thesis defence of Tim Berger was moved from Thursday 12 Nov 14:00 to Friday 13 Nov 09:30, room R1.02. Please confirm that you are available.",
+      "body": "Dear Prof. Kaminski, the thesis defence of Tim Berger was moved from Thursday 12 Nov 14:00 to Friday 13 Nov 09:30, room R1.02. Please confirm that you are available.",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -2478,11 +2478,11 @@
     {
       "id": "PRC-081",
       "from": "Accounting Services <accounting@printshop-supplies.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Invoice for your order",
       "received_at": "2026-11-03T09:12:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, please find the invoice for your recent order attached. Kind regards, Accounting",
+      "body": "Dear Prof. Kaminski, please find the invoice for your recent order attached. Kind regards, Accounting",
       "in_reply_to": null,
       "attachments": [
         {
@@ -2513,7 +2513,7 @@
     {
       "id": "PRC-108",
       "from": "Campus Security <security@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Evacuation exercise information",
       "received_at": "2026-11-03T09:25:00+01:00",
       "language": "en",
@@ -2553,11 +2553,11 @@
     {
       "id": "PRC-028",
       "from": "Dean Prof. Dr. Claudia Reiter <dean.fiw@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Need enrolment numbers by 14:00 today",
       "received_at": "2026-11-03T09:30:00+01:00",
       "language": "en",
-      "body": "Anna, the ministry just asked for the current enrolment numbers of the MAI programme. I need them from you by 14:00 today at the latest. Please reply directly. Claudia",
+      "body": "Vince, the ministry just asked for the current enrolment numbers of the MAI programme. I need them from you by 14:00 today at the latest. Please reply directly. Claudia",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -2578,11 +2578,11 @@
     {
       "id": "PRC-118",
       "from": "Lena Hoffmann <lena.hoffmann@stud.thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Server is down?",
       "received_at": "2026-11-03T09:35:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, I can't log into the course platform since this morning. Is it down? My assignment is due Friday so no panic yet.",
+      "body": "Dear Prof. Kaminski, I can't log into the course platform since this morning. Is it down? My assignment is due Friday so no panic yet.",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -2603,11 +2603,11 @@
     {
       "id": "PRC-105",
       "from": "Teams Calendar <calendar@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Meeting invitation (details in PDF)",
       "received_at": "2026-11-03T09:40:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, please find the invitation for the partner meeting attached.",
+      "body": "Dear Prof. Kaminski, please find the invitation for the partner meeting attached.",
       "in_reply_to": null,
       "attachments": [
         {
@@ -2645,11 +2645,11 @@
     {
       "id": "PRC-067",
       "from": "Dr. Robert Haas <robert.haas@industry-partner.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Lunch next week?",
       "received_at": "2026-11-03T09:50:00+01:00",
       "language": "en",
-      "body": "Hi Anna, I will be in Würzburg next Tuesday 10 Nov. Free for lunch around 12:30? Would love to hear about Percy.",
+      "body": "Hi Vince, I will be in Würzburg next Tuesday 10 Nov. Free for lunch around 12:30? Would love to hear about Percy.",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -2675,11 +2675,11 @@
     {
       "id": "PRC-080",
       "from": "Dr. Nina Albrecht <nina.albrecht@partner-uni.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Shared dataset + schedule for annotation",
       "received_at": "2026-11-03T10:00:00+01:00",
       "language": "en",
-      "body": "Hi Anna, attached are the annotation guidelines and the sample (200 emails). We start annotating on Monday 9 Nov at 10:00 - can your students join the kickoff?",
+      "body": "Hi Vince, attached are the annotation guidelines and the sample (200 emails). We start annotating on Monday 9 Nov at 10:00 - can your students join the kickoff?",
       "in_reply_to": null,
       "attachments": [
         {
@@ -2717,7 +2717,7 @@
     {
       "id": "PRC-119",
       "from": "Print Shop <orders@printshop-supplies.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Your print order is ready",
       "received_at": "2026-11-03T10:00:00+01:00",
       "language": "en",
@@ -2746,11 +2746,11 @@
     {
       "id": "PRC-029",
       "from": "Research Cluster Admin <hpc-admin@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Research cluster storage failing - your data at risk",
       "received_at": "2026-11-03T10:05:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, disk array 2 is degrading. Your group's project volume /proj/cairo is on it. Please stop running jobs and back up critical data within the next 2 hours. We will start migration at 13:00.",
+      "body": "Dear Prof. Kaminski, disk array 2 is degrading. Your group's project volume /proj/cairo is on it. Please stop running jobs and back up critical data within the next 2 hours. We will start migration at 13:00.",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -2771,11 +2771,11 @@
     {
       "id": "PRC-114",
       "from": "Prof. Karin Vogel <karin.vogel@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Coffee? (not urgent)",
       "received_at": "2026-11-03T10:15:00+01:00",
       "language": "en",
-      "body": "Hi Anna, whenever you have time next week, coffee? No hurry at all.",
+      "body": "Hi Vince, whenever you have time next week, coffee? No hurry at all.",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -2799,7 +2799,7 @@
     {
       "id": "PRC-074",
       "from": "Research Assistant <ra@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Results of experiment batch 7",
       "received_at": "2026-11-03T10:25:00+01:00",
       "language": "en",
@@ -2831,11 +2831,11 @@
     {
       "id": "PRC-093",
       "from": "Safety Officer <safety@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Inspection report lab 2",
       "received_at": "2026-11-03T10:30:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, the inspection report for your lab is attached for your information.",
+      "body": "Dear Prof. Kaminski, the inspection report for your lab is attached for your information.",
       "in_reply_to": null,
       "attachments": [
         {
@@ -2866,11 +2866,11 @@
     {
       "id": "PRC-102",
       "from": "Dr. Nina Albrecht <nina.albrecht@partner-uni.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Updated proposal files",
       "received_at": "2026-11-03T10:45:00+01:00",
       "language": "en",
-      "body": "Hi Anna, the latest proposal text (PDF) and the budget sheet are attached. The key numbers have changed, see PDF page 2.",
+      "body": "Hi Vince, the latest proposal text (PDF) and the budget sheet are attached. The key numbers have changed, see PDF page 2.",
       "in_reply_to": null,
       "attachments": [
         {
@@ -2907,11 +2907,11 @@
     {
       "id": "PRC-037",
       "from": "Office of the President <president-office@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "President requests short briefing at 15:00",
       "received_at": "2026-11-03T10:50:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, the President would like a 10-minute briefing on the Percy pilot at 15:00 today in room P.01 ahead of the senate meeting. Please confirm by 13:00.",
+      "body": "Dear Prof. Kaminski, the President would like a 10-minute briefing on the Percy pilot at 15:00 today in room P.01 ahead of the senate meeting. Please confirm by 13:00.",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -2938,11 +2938,11 @@
     {
       "id": "PRC-031",
       "from": "Research Funding Office <funding@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Portal closes today 17:00 - your proposal still in draft",
       "received_at": "2026-11-03T11:10:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, the programme portal closes today at 17:00 sharp. Your proposal 'AGENT-RAG' is still in DRAFT status. Please submit before the deadline; late submissions are not accepted.",
+      "body": "Dear Prof. Kaminski, the programme portal closes today at 17:00 sharp. Your proposal 'AGENT-RAG' is still in DRAFT status. Please submit before the deadline; late submissions are not accepted.",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -2967,7 +2967,7 @@
     {
       "id": "PRC-033",
       "from": "Building Management <facility@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Room change: lecture in 30 minutes now in H1.04",
       "received_at": "2026-11-03T11:42:00+01:00",
       "language": "en",
@@ -2997,11 +2997,11 @@
     {
       "id": "PRC-075",
       "from": "Lab Technician <lab@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Damaged equipment in lab 2 (photos)",
       "received_at": "2026-11-03T11:55:00+01:00",
       "language": "en",
-      "body": "Anna, water leaked from the ceiling onto the GPU server rack in lab 2. Photos attached. Servers are powered down for safety but the rack is wet. Please call me asap.",
+      "body": "Vince, water leaked from the ceiling onto the GPU server rack in lab 2. Photos attached. Servers are powered down for safety but the rack is wet. Please call me asap.",
       "in_reply_to": null,
       "attachments": [
         {
@@ -3035,7 +3035,7 @@
     {
       "id": "PRC-107",
       "from": "Faculty Council Office <council@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Extraordinary session",
       "received_at": "2026-11-03T12:20:00+01:00",
       "language": "en",
@@ -3076,11 +3076,11 @@
     {
       "id": "PRC-040",
       "from": "Exam Office <pruefungsamt@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Room conflict tomorrow 10:00 - two exams in R2.03",
       "received_at": "2026-11-03T12:35:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, your exam and 'Databases II' are both booked in R2.03 tomorrow at 10:00. Please tell us by 15:00 today which exam moves to R2.05.",
+      "body": "Dear Prof. Kaminski, your exam and 'Databases II' are both booked in R2.03 tomorrow at 10:00. Please tell us by 15:00 today which exam moves to R2.05.",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -3106,11 +3106,11 @@
     {
       "id": "PRC-068",
       "from": "Prof. Karin Vogel <karin.vogel@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Today's committee meeting starts in 20 minutes - room changed",
       "received_at": "2026-11-03T12:40:00+01:00",
       "language": "en",
-      "body": "Anna, the committee meeting at 13:00 today moved to room A.3.07 because of the maintenance work. See you there.",
+      "body": "Vince, the committee meeting at 13:00 today moved to room A.3.07 because of the maintenance work. See you there.",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -3136,11 +3136,11 @@
     {
       "id": "PRC-062",
       "from": "Dr. Paul Nussbaum <paul.nussbaum@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Can we move our 16:00 meeting to 17:30 today?",
       "received_at": "2026-11-03T13:05:00+01:00",
       "language": "en",
-      "body": "Anna, something came up. Could we shift our 16:00 meeting today to 17:30? If not, tomorrow 9:00 is also fine.",
+      "body": "Vince, something came up. Could we shift our 16:00 meeting today to 17:30? If not, tomorrow 9:00 is also fine.",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -3169,11 +3169,11 @@
     {
       "id": "PRC-039",
       "from": "Ali Rahimi <ali.rahimi@stud.thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Visa appointment - need support letter by tomorrow",
       "received_at": "2026-11-03T13:20:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, my visa appointment is tomorrow at 11:00 and the embassy asked for a supervisor support letter. Could you sign it today? I can pick it up any time. Ali",
+      "body": "Dear Prof. Kaminski, my visa appointment is tomorrow at 11:00 and the embassy asked for a supervisor support letter. Could you sign it today? I can pick it up any time. Ali",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -3198,11 +3198,11 @@
     {
       "id": "PRC-109",
       "from": "Ministry of Science <referat@stmwk-bayern.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Information request",
       "received_at": "2026-11-03T13:35:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, please find our information request attached. A response is expected promptly.",
+      "body": "Dear Prof. Kaminski, please find our information request attached. A response is expected promptly.",
       "in_reply_to": null,
       "attachments": [
         {
@@ -3238,11 +3238,11 @@
     {
       "id": "PRC-038",
       "from": "Dr. Nina Albrecht <nina.albrecht@partner-uni.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Camera-ready: need your approval tonight",
       "received_at": "2026-11-03T14:15:00+01:00",
       "language": "en",
-      "body": "Hi Anna, the conference system closes for camera-ready at midnight. I need your approval of the final PDF (link in portal) before 22:00 so I can still fix things. Thanks!",
+      "body": "Hi Vince, the conference system closes for camera-ready at midnight. I need your approval of the final PDF (link in portal) before 22:00 so I can still fix things. Thanks!",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -3263,11 +3263,11 @@
     {
       "id": "PRC-111",
       "from": "External Examiner <examiner@partner-uni.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Reschedule - see attachment",
       "received_at": "2026-11-03T14:40:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, I have a conflict and need to change our meeting. See attachment.",
+      "body": "Dear Prof. Kaminski, I have a conflict and need to change our meeting. See attachment.",
       "in_reply_to": null,
       "attachments": [
         {
@@ -3307,11 +3307,11 @@
     {
       "id": "PRC-099",
       "from": "Sophie Wagner <sophie.wagner@stud.thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Medical certificate",
       "received_at": "2026-11-03T15:25:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, attached is my medical certificate for the missed exam. Sorry for the trouble. Sophie",
+      "body": "Dear Prof. Kaminski, attached is my medical certificate for the missed exam. Sorry for the trouble. Sophie",
       "in_reply_to": "PRC-027",
       "attachments": [
         {
@@ -3342,11 +3342,11 @@
     {
       "id": "PRC-098",
       "from": "Press Office <press@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Draft press release",
       "received_at": "2026-11-03T15:50:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, the draft is attached.",
+      "body": "Dear Prof. Kaminski, the draft is attached.",
       "in_reply_to": null,
       "attachments": [
         {
@@ -3382,11 +3382,11 @@
     {
       "id": "PRC-112",
       "from": "Student Wellbeing Office <wellbeing@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Confidential: referral letter",
       "received_at": "2026-11-03T16:10:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, a letter regarding one of your students is attached. Please read today.",
+      "body": "Dear Prof. Kaminski, a letter regarding one of your students is attached. Please read today.",
       "in_reply_to": null,
       "attachments": [
         {
@@ -3414,7 +3414,7 @@
         "requires_user_action": true
       },
       "rag_eval": {
-        "question": "What does the office ask of Prof. Weber?",
+        "question": "What does the office ask of Prof. Kaminski?",
         "answer": "Contact the student today and confirm extension by 5 Nov"
       },
       "note": ""
@@ -3422,11 +3422,11 @@
     {
       "id": "PRC-030",
       "from": "Dr. Paul Nussbaum <paul.nussbaum@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Typo in exam question 4 - exam starts in 90 minutes",
       "received_at": "2026-11-03T16:28:00+01:00",
       "language": "en",
-      "body": "Anna, just noticed question 4 in tonight's exam has the wrong dataset size (10k instead of 100k). Prints are already made. We need to decide how to announce the fix before 18:00. Call me.",
+      "body": "Vince, just noticed question 4 in tonight's exam has the wrong dataset size (10k instead of 100k). Prints are already made. We need to decide how to announce the fix before 18:00. Call me.",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -3447,7 +3447,7 @@
     {
       "id": "PRC-043",
       "from": "Dr. Paul Nussbaum <paul.nussbaum@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "RE: Typo in exam question 4 - resolved",
       "received_at": "2026-11-03T16:55:00+01:00",
       "language": "en",
@@ -3472,11 +3472,11 @@
     {
       "id": "PRC-035",
       "from": "Dr. Felix Roth <felix.roth@partner-uni.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Guest lecture tomorrow 8:00 - speaker just cancelled",
       "received_at": "2026-11-03T17:10:00+01:00",
       "language": "en",
-      "body": "Anna, bad news: our speaker is ill and cancelled minutes ago. Your students expect the guest lecture tomorrow at 08:00. Can you cover or suggest a replacement today?",
+      "body": "Vince, bad news: our speaker is ill and cancelled minutes ago. Your students expect the guest lecture tomorrow at 08:00. Can you cover or suggest a replacement today?",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -3501,11 +3501,11 @@
     {
       "id": "PRC-106",
       "from": "Exam Office <pruefungsamt@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Neuer Termin Verteidigung",
       "received_at": "2026-11-03T17:30:00+01:00",
       "language": "de",
-      "body": "Sehr geehrte Frau Prof. Weber, wegen Erkrankung der Vorsitzenden gibt es einen neuen Termin. Details im Anhang. Bitte um schnelle Rückmeldung.",
+      "body": "Sehr geehrter Herr Prof. Kaminski, wegen Erkrankung der Vorsitzenden gibt es einen neuen Termin. Details im Anhang. Bitte um schnelle Rückmeldung.",
       "in_reply_to": null,
       "attachments": [
         {
@@ -3543,11 +3543,11 @@
     {
       "id": "PRC-110",
       "from": "Prof. Markus Brandt <markus.brandt@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Please read before tomorrow",
       "received_at": "2026-11-03T18:05:00+01:00",
       "language": "en",
-      "body": "Anna, document attached. We need to talk tomorrow morning - find a slot.",
+      "body": "Vince, document attached. We need to talk tomorrow morning - find a slot.",
       "in_reply_to": null,
       "attachments": [
         {
@@ -3584,11 +3584,11 @@
     {
       "id": "PRC-089",
       "from": "Travel Office <travel@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Your travel documents",
       "received_at": "2026-11-03T18:20:00+01:00",
       "language": "en",
-      "body": "Dear Prof. Weber, your travel documents are attached.",
+      "body": "Dear Prof. Kaminski, your travel documents are attached.",
       "in_reply_to": null,
       "attachments": [
         {
@@ -3625,11 +3625,11 @@
     {
       "id": "PRC-041",
       "from": "Prof. Karin Vogel <karin.vogel@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Quick question when you have a moment",
       "received_at": "2026-11-03T18:40:00+01:00",
       "language": "en",
-      "body": "Hi Anna, no stress, but the video link for the accreditation panel at 09:00 tomorrow gives me 'meeting not found'. The panel members are already dialling in from abroad. Do you have the right link? Karin",
+      "body": "Hi Vince, no stress, but the video link for the accreditation panel at 09:00 tomorrow gives me 'meeting not found'. The panel members are already dialling in from abroad. Do you have the right link? Karin",
       "in_reply_to": null,
       "attachments": [],
       "labels": {
@@ -3654,11 +3654,11 @@
     {
       "id": "PRC-086",
       "from": "Dr. Nina Albrecht <nina.albrecht@partner-uni.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Panel logistics",
       "received_at": "2026-11-03T19:05:00+01:00",
       "language": "en",
-      "body": "Anna, logistics for tomorrow's accreditation panel are in the attached PDF. Please read before you go to bed!",
+      "body": "Vince, logistics for tomorrow's accreditation panel are in the attached PDF. Please read before you go to bed!",
       "in_reply_to": null,
       "attachments": [
         {
@@ -3687,7 +3687,7 @@
         "requires_user_action": true
       },
       "rag_eval": {
-        "question": "When is Prof. Weber's presentation and how long?",
+        "question": "When is Prof. Kaminski's presentation and how long?",
         "answer": "4 Nov, 09:15, 20 minutes"
       },
       "note": ""
@@ -3695,11 +3695,11 @@
     {
       "id": "PRC-113",
       "from": "Dean Prof. Dr. Claudia Reiter <dean.fiw@thws.example>",
-      "to": "anna.weber@thws.example",
+      "to": "vince.kaminski@thws.example",
       "subject": "Material for tomorrow's panel",
       "received_at": "2026-11-03T19:20:00+01:00",
       "language": "en",
-      "body": "Anna, the final panel agenda and the learning-outcome matrix are attached. Please print the matrix.",
+      "body": "Vince, the final panel agenda and the learning-outcome matrix are attached. Please print the matrix.",
       "in_reply_to": null,
       "attachments": [
         {

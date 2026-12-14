@@ -43,6 +43,7 @@ def load_emails(path) -> list[dict]:
             "body": mail.get("body", ""),
             "label": label,
             "alert_expected": bool(alert),
+            "origin": mail.get("origin", path.parent.name),  # real / synthetic
         })
     return emails
 

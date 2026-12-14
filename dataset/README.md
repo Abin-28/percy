@@ -2,23 +2,37 @@
 
 ```
 dataset/
-├── prepare_enron.py   builds real/ from the Enron corpus
-├── real/              REAL mails (main evaluation set), created by prepare_enron.py
+├── prepare_enron.py   step 1: builds real/ from the Enron corpus
+├── build_mixed.py     step 2: builds mixed/ from real/ + synthetic/
+├── mixed/             THE EVALUATION SET: 150 real + 50 synthetic = 200 mails
+├── real/              150 real Enron mails
 │   ├── emails.json      the mails
-│   └── labels.csv       your hand labels (fill in the "urgency" column)
-└── synthetic/         119 SYNTHETIC mails for hard cases only (see synthetic/README.md)
+│   └── labels.csv       the labels (urgency + a one-line reason per mail)
+└── synthetic/         119 synthetic mails with PDF attachments (see synthetic/README.md)
 ```
 
-| Set | Use it for | Why |
+| Part | Mails | What it adds |
 |---|---|---|
-| `real/` | **the main result** in the paper | real threads, meeting requests, attachments, everyday requests |
-| `synthetic/` | a separate "hard cases" test | things no public real dataset has: urgency hidden in a PDF, German mail, phishing, academic context |
+| real | 150 | real threads, meeting requests, attachment names, everyday requests, spam |
+| synthetic | 50 | what real mail lacks: phishing, urgency hidden in a PDF, German mail, more urgent cases, real PDFs |
 
-Report the two sets separately; never mix them into one number.
+The mailbox owner is the same in both: **Vince Kaminski** (the real Enron mailbox owner; the
+synthetic persona was renamed to him). Every mail has an `origin` field (`real` or
+`synthetic`), and `evaluate.py` reports scores for each part as well as overall.
 
 Both use the same JSON format: `{"emails": [{"id", "from", "to", "subject", "received_at",
 "body", "in_reply_to", "attachments", "labels": {"urgency", "alert_expected", ...}}]}`.
-Labels: `urgent`, `action_needed` (or `action`), `fyi`, `noise`.
+Labels: `urgent`, `action`, `fyi`, `noise` (the synthetic set writes `action_needed`; the
+loader and `build_mixed.py` treat it as `action`).
+
+## Build the mixed set
+
+```
+python build_mixed.py
+```
+It takes all labelled real mails and adds 50 synthetic ones, picked in this order: phishing,
+urgency only in a PDF, German, other urgent, other mail with a PDF (`--synthetic <n>` changes
+the number). Run it again whenever `real/labels.csv` changes.
 
 ## Build the real set (once)
 
@@ -39,8 +53,8 @@ Needs Python 3.10+; no extra packages.
    Options: `--mailbox <name>` (another Enron mailbox, default `kaminski-v`),
    `--max <n>` (number of mails, default 150), `--out <folder>`.
 
-3. Open `real/labels.csv` in Excel and fill in the `urgency` column (guide below). Save it as
-   CSV. Once labels are filled in, the script refuses to rebuild (it would renumber the mails).
+3. Fill in the `urgency` column of `real/labels.csv` (guide below), then run `build_mixed.py`.
+   Once labels are filled in, `prepare_enron.py` refuses to rebuild (it would renumber the mails).
 
 The default mailbox is Vince Kaminski's (head of Enron's research group: universities,
 students, talks, interviews), the closest match to a professor's inbox. Sent mail is skipped,
@@ -64,3 +78,6 @@ disagreements; the agreement rate is worth reporting in the paper.
 
 The Enron mails are public, but they are real people's mail: use them only for this evaluation
 and do not republish them. The synthetic set is fictional.
+
+The real labels were drafted by an LLM (Claude) following the guide above, with a reason per
+mail in `labels.csv`, and should be reviewed by the team. State this in the paper.

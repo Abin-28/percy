@@ -1,6 +1,6 @@
 # Percy synthetic inbox (119 emails)
 
-Owner persona: Prof. Dr. Anna Weber <anna.weber@thws.example>. "Today" in the dataset is Tue 3 Nov 2026. All people, organisations, numbers and links are fictional.
+Owner persona: Prof. Dr. Vince Kaminski <vince.kaminski@thws.example>. "Today" in the dataset is Tue 3 Nov 2026. All people, organisations, numbers and links are fictional.
 
 ## Files
 - `emails.json` - full emails + ground-truth labels + scheduling metadata + RAG QA pairs

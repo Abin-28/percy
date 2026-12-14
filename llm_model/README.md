@@ -33,17 +33,16 @@ CPU), `ollama stop <model>` (unload), `ollama rm <model>` (delete).
 
 ## Data
 
-The labelled mails live in `../dataset/` (see `../dataset/README.md` for how to build and label
-them):
-
-- `../dataset/real/`: about 150 real Enron mails, the **main** evaluation set
-- `../dataset/synthetic/`: 119 synthetic hard cases (PDF-only urgency, German mail, phishing)
+The labelled mails live in `../dataset/` (see `../dataset/README.md` for how they are built):
+`../dataset/mixed/emails.json` holds 150 real Enron mails plus 50 synthetic hard cases
+(phishing, urgency only in a PDF, German mail), all with one mailbox owner. `evaluate.py` uses it
+by default and reports the scores overall and separately for the real and synthetic parts.
 
 ## Evaluate
 
 ```
-python evaluate.py                                   real set (dataset/real), default model
-python evaluate.py --data ../dataset/synthetic/emails.json   synthetic hard cases
+python evaluate.py                                   mixed set (200 mails), default model
+python evaluate.py --data ../dataset/real/emails.json        real mails only
 python evaluate.py --model qwen3:4b --limit 20       another model, first 20 mails
 python evaluate.py --digest                          also print a digest of the sorted mails
 ```
