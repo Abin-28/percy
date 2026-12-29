@@ -55,6 +55,7 @@ def classify_all(emails: list[dict], model: str) -> list[dict]:
         print(f"[{flag}] {mail['id']:>8} {seconds:5.1f}s  expected={mail['label']:<7} "
               f"got={answer['label']:<7} | {mail['subject'][:60]}")
         rows.append({**mail, "got": answer["label"], "reason": answer["reason"],
+                     "summary": answer["summary"], "deadline": answer["deadline"],
                      "seconds": round(seconds, 2)})
     return rows
 
@@ -127,7 +128,8 @@ def main() -> None:
     out_file = RESULTS_DIR / f"eval_{args.model.replace(':', '_').replace('/', '_')}_{data_tag}.json"
     out_file.write_text(json.dumps({
         "model": args.model, "data": [str(p) for p in args.data], **result,
-        "rows": [{k: r[k] for k in ("id", "origin", "label", "got", "reason", "seconds")}
+        "rows": [{k: r[k] for k in ("id", "origin", "label", "got", "reason", "summary",
+                                    "seconds")}
                  for r in rows],
     }, indent=2), encoding="utf-8")
     print(f"\nSaved: {out_file}")
