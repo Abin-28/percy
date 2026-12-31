@@ -1,6 +1,7 @@
 """The website: homepage, personal settings page and voting page."""
 import logging
 import re
+from datetime import datetime
 
 from fastapi import BackgroundTasks, FastAPI, Form, Request
 from fastapi.responses import RedirectResponse
@@ -196,8 +197,8 @@ def show_poll(request: Request, token: str):
     if poll["status"] != "open":
         return message_page(request, "This poll is closed", "You will get an email when the time is fixed.")
     return templates.TemplateResponse(request, "vote.html", {
-        "title": poll["title"], "choice": voter["choice"],
-        "slots": [polls.slot_text(slot) for slot in polls.slots_of(poll)]})
+        "title": poll["title"], "choice": voter["choice"], "slots": polls.slots_of(poll),
+        "organiser": users.find(id=poll["user_id"])["email"], "people": _emails_of_voters(poll)})
 
 
 @app.post("/vote/{token}")
@@ -222,6 +223,11 @@ def _find_poll(token: str):
     return voter, database.fetch_one("SELECT * FROM polls WHERE id = ?", voter["poll_id"])
 
 
+def _emails_of_voters(poll) -> list[str]:
+    voters = database.fetch_all("SELECT email FROM voters WHERE poll_id = ? ORDER BY id", poll["id"])
+    return [voter["email"] for voter in voters]
+
+
 # ---------------------------------------------------------------- approval
 
 @app.get("/approve/{token}")
@@ -229,10 +235,10 @@ def show_approval(request: Request, token: str):
     poll = approvals.find(token)
     if poll is None:
         return message_page(request, "Nothing to approve", "This meeting was already answered or booked.")
-    voters = database.fetch_all("SELECT email FROM voters WHERE poll_id = ?", poll["id"])
+    start, end = polls.slots_of(poll)[poll["chosen"]]
     return templates.TemplateResponse(request, "approve.html", {
-        "title": poll["title"], "slot": polls.slot_text(polls.slots_of(poll)[poll["chosen"]]),
-        "people": ", ".join(voter["email"] for voter in voters)})
+        "title": poll["title"], "start": start, "end": end, "people": ", ".join(_emails_of_voters(poll)),
+        "until": datetime.fromisoformat(poll["approve_until"])})
 
 
 @app.post("/approve/{token}")

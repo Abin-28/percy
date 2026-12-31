@@ -1,11 +1,26 @@
 {% extends "base.html" %}
 {% block title %}Approve a meeting{% endblock %}
 {% block content %}
-<h1>Is this time OK?</h1>
-<p>Meeting: <strong>{{ title }}</strong><br>{{ slot }}<br>With: {{ people }}</p>
-<p>If you do not answer in time, Percy books the meeting.</p>
-<form method="post">
-  <button name="answer" value="yes">Yes, book it</button>
-  <button name="answer" value="no" class="danger">No, not at this time</button>
-</form>
+<div class="tiles">
+  <section class="tile orange wide spread">
+    <h1>Is this time OK?</h1>
+    <div class="tile white meeting">
+      <div class="date" aria-hidden="true"><span>{{ start.strftime("%B") }}</span>{{ start.day }}</div>
+      <div>
+        <h2>{{ title }}</h2>
+        <p>{{ start.strftime("%A") }}, {{ start.day }} {{ start.strftime("%B %Y") }},
+          {{ start.strftime("%H:%M") }} to {{ end.strftime("%H:%M") }}<br>With {{ people }}</p>
+      </div>
+    </div>
+    <form method="post" class="row">
+      <button name="answer" value="yes">Yes, book it</button>
+      <button name="answer" value="no" class="quiet">No, not at this time</button>
+    </form>
+  </section>
+  <aside class="tile grey">
+    <h2>If you do not answer</h2>
+    <p>Percy books the meeting on {{ until.strftime("%A") }}, {{ until.day }} {{ until.strftime("%B") }}
+      at {{ until.strftime("%H:%M") }}.</p>
+  </aside>
+</div>
 {% endblock %}

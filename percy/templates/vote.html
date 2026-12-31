@@ -1,15 +1,30 @@
 {% extends "base.html" %}
 {% block title %}Choose a time{% endblock %}
 {% block content %}
-<h1>Choose a time</h1>
-<p>Meeting: <strong>{{ title }}</strong></p>
-<form method="post">
-  {% for slot in slots %}
-  <label class="option">
-    <input type="radio" name="choice" value="{{ loop.index0 }}" required
-           {% if choice == loop.index0 %}checked{% endif %}> {{ slot }}
-  </label>
-  {% endfor %}
-  <button>Save my vote</button>
-</form>
+<div class="tiles">
+  <section class="tile black spread">
+    <div>
+      <h1>When can you meet?</h1>
+      <p class="lead"><strong>{{ title }}</strong><br>with {{ organiser }}</p>
+    </div>
+    <div>
+      <p><strong>Invited</strong><br>
+        {% for person in people %}{{ person }}<br>{% endfor %}</p>
+      <p>The time with the most votes wins. {{ organiser }} then confirms it.</p>
+    </div>
+  </section>
+  <form method="post" class="tile grey wide spread">
+    <div class="slots">
+      {% for start, end in slots %}
+      <label class="option slot">
+        <input type="radio" name="choice" value="{{ loop.index0 }}" required
+               {% if choice == loop.index0 %}checked{% endif %}>
+        <span><strong>{{ start.strftime("%H:%M") }}</strong> to {{ end.strftime("%H:%M") }}<br>
+          {{ start.strftime("%A") }}, {{ start.day }} {{ start.strftime("%B %Y") }}</span>
+      </label>
+      {% endfor %}
+    </div>
+    <div><button class="main">Save my vote</button></div>
+  </form>
+</div>
 {% endblock %}
