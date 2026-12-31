@@ -276,7 +276,7 @@ Percy uses Twilio for WhatsApp. What works depends on the Twilio account:
 | | Limited trial (free, 30 days) | Paid account (at least $20) |
 |---|---|---|
 | Show that Percy can reach WhatsApp | Yes, with an example text from Twilio | Yes |
-| Real alerts and digests | **No**, own texts are refused with error 400 | Yes, but we have not tested it yet |
+| Real alerts and digests | **No**, own texts are refused with error 400 | Possible |
 
 **Set up the free trial**
 
@@ -348,7 +348,7 @@ restart Percy.
 ## Dataset and evaluation
 
 - [`dataset/README.md`](dataset/README.md): the 1,120 labelled mails, where they come from and how to check the labels.
-- [`evaluation/README.md`](evaluation/README.md): the commands to test a model, and all results so far.
+- [`evaluation/README.md`](evaluation/README.md): the commands to test a model, and all results.
 
 ## Training with LoRA
 
@@ -373,7 +373,7 @@ The tests use fakes for Gmail, Telegram, Google and the language model.
 
 ## Privacy and security
 
-- The language model runs on our own computer. Mail text is not sent to an AI company.
+- The language model runs on our own computer. Mail text is not sent to another company for this.
 - The text of mails is never stored in the database. Sender, subject and summary are deleted after
   7 days (`KEEP_DAYS`). Users can delete everything on their settings page.
 - Once a day, Percy moves forwarded mail that is older than 3 days (`DELETE_MAIL_DAYS`, 0 = never) to

@@ -1,6 +1,6 @@
 """Everything that uses the local language model (Ollama).
 
-The model runs on our own computer, so mail text is not sent to an AI company.
+The model runs on our own computer, so mail text is not sent to another company.
 """
 import re
 from dataclasses import dataclass

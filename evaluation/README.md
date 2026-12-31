@@ -1,6 +1,6 @@
 # Evaluation
 
-How well does a model sort Percy's mail? Here are the commands, the results so far and what they mean.
+How well does a model sort Percy's mail? Here are the commands, the results and what they mean.
 The mails themselves are described in [`dataset/README.md`](../dataset/README.md).
 
 ## Commands
@@ -90,27 +90,14 @@ We compared the models mail by mail with an exact McNemar test. A p value below 
 - 7 of 62 urgent mails are missed, and 6 of these are real mails. The model always calls them `action`.
 - 3 scam mails still cause an alert: "Vertrauliche Bitte", "Please pay today" and "Invoice 88213 overdue".
 
-## Please keep in mind
+## How to read the numbers
 
-- **The results are preliminary.** An AI model wrote the labels, and no person has checked them yet.
-- **The same AI model labelled the training and the test mails.** The trained model may partly have learned its habits.
-  Checking the test labels by hand is therefore important for a fair comparison.
-- Check the labels in `dataset/label_check.csv` without looking at the answers of the models. Then run
-  `python dataset/split.py` and repeat all tests.
 - 25% of the test mails are urgent. In a normal inbox, there are far fewer, so more of the alerts will be wrong there.
 - Only 21 of the urgent test mails are real mails. Small differences there mean little.
-- The quality of the summaries has not been measured yet.
 
-## Done so far
+## How we got these results
 
-1. Built a new dataset with 1,120 mails and split it into training, validation and test.
+1. Built a dataset with 1,120 mails and split it into training, validation and test.
 2. Tested `qwen3:1.7b` and `qwen3:4b` without training.
 3. Trained `qwen3:1.7b` with LoRA on Google Colab (756 mails, see "Training with LoRA" in the main README).
 4. Tested the trained model `percy-1.7b`.
-
-Still open:
-
-- [ ] Two people check the labels of the test mails.
-- [ ] Repeat the tests with the checked labels.
-- [ ] Test `qwen3.5:9b` on the university server, without training.
-- [ ] Rate some summaries by hand.

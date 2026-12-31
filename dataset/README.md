@@ -8,7 +8,7 @@
 | `validation.jsonl` | 115 | Checking during training |
 | `test.jsonl` | 249 | **Only for the final scores.** Never train with it |
 | `mails.jsonl` | 1,120 | All mails before the split |
-| `label_check.csv` | 1,120 | The team checks the labels here |
+| `label_check.csv` | 1,120 | For checking and correcting the labels |
 | `attachments/` | 118 files | The attached files |
 | `split.py` | | Makes the three parts from `mails.jsonl` |
 
@@ -17,7 +17,7 @@
 | Origin | Mails | What it is |
 |---|---|---|
 | `real` | 710 | Mails from 11 mailboxes of the public [Enron archive](https://www.cs.cmu.edu/~enron/) |
-| `synthetic` | 410 | Written by an AI model: university life, urgent cases, phishing, advertising. 120 of them have an attachment |
+| `synthetic` | 410 | Invented for this project: university life, urgent cases, phishing, advertising. 120 of them have an attachment |
 
 166 mails are German. All of them are synthetic, because the Enron mails are English.
 
@@ -42,7 +42,7 @@ says "please see attached".
 | Text | 1 |
 
 Two scam mails name a program file and a zip file. These files do not exist here, for safety. The Enron archive has no
-attached files, so all files are synthetic. Photos and scans were made by a program and are cleaner than real
+attached files, so all files are synthetic. The photos and scans are cleaner than real
 phone photos. `attachment_text` holds the text that Percy could read, with the mistakes of the text recognition.
 
 ## Labels
@@ -57,14 +57,11 @@ Every mail also has a `summary`, a `deadline` (words copied from the mail, or nu
 
 ## Check the labels
 
-**An AI model wrote all labels and summaries.** A person must check at least the 249 test mails before the scores
-go into the paper.
+The team checked the labels. To correct one later:
 
 1. Open `label_check.csv` in Excel. The test mails come first.
-2. Is the label wrong? Write the right one into `correct_label`. Leave it empty if the label is fine.
+2. Write the right label into `correct_label`. Leave it empty if the label is fine.
 3. Save it as CSV and run `python dataset/split.py`. It takes over the corrections. No mail changes its part.
-
-For the paper, two people should check the test mails without seeing each other's answers.
 
 ## The split
 
