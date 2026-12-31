@@ -12,6 +12,7 @@ from conftest import make_user
 from evaluation import evaluate
 from percy import alerts, approvals, attachments, config, database, dates, digest, google_calendar
 from percy import llm, mailbox, mailer, notify, polls, telegram_bot, users, web, worker
+from training import install, prepare
 
 
 REAL_DELETE_FORWARDED = mailbox.delete_forwarded  # conftest.py replaces it with a fake
@@ -594,6 +595,20 @@ def test_dataset_parts_do_not_share_mails():
              for name in ("train", "validation", "test")]
     groups = [{json.loads(line)["group"] for line in part} for part in parts]
     assert not (groups[0] & groups[1] or groups[0] & groups[2] or groups[1] & groups[2])
+
+
+def test_training_example_is_what_percy_asks_and_expects():
+    mail = json.loads((config.ROOT / "dataset" / "train.jsonl").read_text(encoding="utf-8").splitlines()[0])
+    pair = prepare.example(mail, "Everything from a@b.de is urgent.", "urgent")
+    assert mail["subject"] in pair["question"] and "a@b.de" in pair["question"]
+    answer = llm.Triage.model_validate_json(pair["answer"].removesuffix("<|im_end|>"))
+    assert answer.label == "urgent" and answer.summary == mail["summary"]
+
+
+def test_trained_model_keeps_the_settings_of_the_normal_model():
+    settings = "# FROM qwen3:1.7b\n\nFROM C:\\models\\sha256-1\nTEMPLATE \"x\"\nPARAMETER top_k 20"
+    result = install.use_our_model(settings)
+    assert "\nFROM ./percy-1.7b.gguf\nTEMPLATE" in result and "PARAMETER top_k 20" in result
 
 
 def test_broken_and_unknown_files_only_give_their_name():
