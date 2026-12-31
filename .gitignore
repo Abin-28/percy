@@ -33,7 +33,7 @@ Thumbs.db
 *.bin
 models/
 
-# Raw Enron corpus download (rebuild dataset/real with dataset/prepare_enron.py)
+# Raw Enron corpus download (only needed to pick more mails)
 dataset/*.tar.gz
 
 # Planning diagrams (Excalidraw source and its PNG export)
