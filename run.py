@@ -44,11 +44,11 @@ def check() -> None:
 
 def invite(emails: list[str]) -> None:
     for email in emails:
-        mailer.send(email, "Meet Percy, your email assistant",
-                    "Hello,\n\nPercy reads the emails you forward, tells you at once when something "
-                    "is urgent and sends you a short digest of the rest.\n\n"
-                    f"If you want to use it, start here:\n{config.PUBLIC_URL}\n\n"
-                    "Best regards,\nPercy")
+        mailer.send(email, "Invitation to use Percy, your email assistant",
+                    "You are invited to use Percy, an email assistant. Percy reads the emails that you "
+                    "forward, informs you at once when something is urgent, and sends you a short "
+                    "digest of the rest.\n\n"
+                    f"If you would like to use Percy, please start here:\n{config.PUBLIC_URL}")
         print(f"Invited {email}")
 
 

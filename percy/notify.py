@@ -32,9 +32,10 @@ def send(user, title: str, text: str) -> bool:
 
 def ask_for_approval(user, text: str, token: str) -> bool:
     """Ask the user to approve a meeting: with buttons in Telegram, otherwise with a link."""
-    title = "APPROVAL NEEDED"
+    title = "Meeting approval required"
     if user["channel"] != "telegram" or not user["telegram_chat_id"]:
-        return send(user, title, f"{text}\n\n{config.PUBLIC_URL}/approve/{token}")
+        return send(user, title, f"{text}\n\nPlease approve or decline here:\n"
+                                 f"{config.PUBLIC_URL}/approve/{token}")
     buttons = [{"text": "Approve", "callback_data": f"yes:{token}"},
                {"text": "Decline", "callback_data": f"no:{token}"}]
     try:
@@ -88,8 +89,8 @@ def _whatsapp_or_email(user, title: str, text: str) -> None:
             _whatsapp(user["whatsapp_number"], Body=part)
     except Exception as error:
         log.warning("WhatsApp did not work for user %s (%s), sending an email", user["id"], error)
-        mailer.send(user["email"], title, f"{text}\n\n(Percy could not reach you on WhatsApp. "
-                                          "Please connect your phone again on your settings page.)")
+        mailer.send(user["email"], title, f"{text}\n\nNote: Percy could not reach you on WhatsApp. "
+                                          "Please connect your phone again on your settings page.")
 
 
 def send_whatsapp_example(number: str) -> None:

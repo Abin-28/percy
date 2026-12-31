@@ -8,7 +8,8 @@ from fastapi.testclient import TestClient
 
 import run
 from conftest import make_user
-from percy import alerts, approvals, config, database, dates, digest, google_calendar, llm, mailbox, notify, polls, telegram_bot, users, web, worker
+from percy import alerts, approvals, config, database, dates, digest, google_calendar, llm
+from percy import mailbox, mailer, notify, polls, telegram_bot, users, web, worker
 
 
 def raw_mail(user, sender="dean@thws.de", subject="Hello", body="Text", to=None, cc=None):
@@ -318,7 +319,7 @@ def test_poll_from_request_to_invitation(user, model, outside_world):
     polls.continue_polls()
     assert not outside_world.events, "the professor has not answered yet"
     question = outside_world.telegrams[-1]
-    assert "APPROVAL NEEDED" in question["text"] and "Meet?" in question["text"]
+    assert "approval required" in question["text"] and "Meet?" in question["text"]
     assert [b["text"] for b in question["reply_markup"]["inline_keyboard"][0]] == ["Approve", "Decline"]
 
     outside_world.mails.clear()
@@ -374,7 +375,7 @@ def test_declined_meeting_is_not_booked(user, model, outside_world):
     assert "already answered" in client.post(page, data={"answer": "yes"}).text
     polls.continue_polls()
     assert not outside_world.events and poll_status() == "failed"
-    assert [mail[1] for mail in outside_world.mails] == ["No meeting yet: Meet?"] * 3
+    assert [mail[1] for mail in outside_world.mails] == ["Meeting not confirmed: Meet?"] * 3
 
 
 def test_approval_waits_for_the_end_of_quiet_hours(user, model, outside_world):
@@ -468,7 +469,7 @@ def test_poll_mail_lists_everybody(user, model, outside_world):
     start_poll(user, model)
     text = outside_world.mails[0][2]
     assert all(email in text for email in ("prof@gmail.com", "anna@uni.de", "ben@uni.de", "cc@uni.de"))
-    assert "Is someone missing?" in text
+    assert "If someone is missing" in text
 
 
 def test_whatsapp_example_uses_the_template(monkeypatch):
@@ -538,6 +539,11 @@ def test_broken_pdf_is_ignored():
     assert mailbox.pdf_to_text(b"not a pdf") == ""
 
 
+def test_every_mail_has_a_formal_greeting_and_signature():
+    text = mailer.LETTER.format(text="The meeting {A} is confirmed.")
+    assert text.startswith("Dear Sir or Madam,\n\nThe meeting {A}") and "Kind regards,\nPercy" in text
+
+
 # ---------------------------------------------------------------- website
 
 SETTINGS = {"digest_time": ["09:00", "", ""], "mail_scope": "all", "channel": "email"}
@@ -550,7 +556,7 @@ def test_setup_from_homepage_to_saved_settings(outside_world):
     assert (to, subject) == ("new@gmail.com", "Set up Percy")
     user = users.find(email="new@gmail.com")
     assert f"/settings/{user['token']}" in text and not user["active"]
-    assert "Do not share" in text and "If you lose it" in text
+    assert "do not share" in text and "If you lose it" in text
 
     page = client.post(f"/settings/{user['token']}", data=SETTINGS)
     assert "Your settings are saved" in page.text

@@ -99,6 +99,6 @@ def _pass_on_confirmation(mail) -> None:
     if user and link:
         log.info("Passed on a Gmail forwarding confirmation to user %s", user["id"])
         mailer.send(user["email"], "Confirm the forwarding to Percy",
-                    "Hello,\n\nGmail asks whether your emails may be forwarded to Percy.\n"
-                    f"If you set this up, open this link to allow it:\n{link.group(0)}\n\n"
-                    "Best regards,\nPercy")
+                    "Gmail asks for your permission to forward your emails to Percy.\n\n"
+                    f"If you requested this, please open this link to confirm it:\n{link.group(0)}\n\n"
+                    "If you did not request this, please ignore this email.")

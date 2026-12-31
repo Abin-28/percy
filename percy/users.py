@@ -61,19 +61,20 @@ def send_settings_link(email: str) -> None:
         return  # stops people from flooding someone's inbox
 
     if is_new:
-        subject, intro = "Set up Percy", "Welcome to Percy! Open your personal link to set it up:"
+        subject = "Set up Percy"
+        intro = "Thank you for your interest in Percy. Please open your personal link to set it up:"
     else:
-        subject, intro = "Your Percy settings", "Open your personal link to change your settings:"
+        subject = "Your Percy settings"
+        intro = "You requested access to your Percy settings. Please open your personal link:"
     mailer.send(email, subject,
-                f"Hello,\n\n{intro}\n{settings_link(user)}\n\n"
-                "IMPORTANT: KEEP THIS EMAIL\n"
-                "- This link is only for you. Do not share or forward it: anyone who has it can "
-                "open and change your settings without a password.\n"
-                "- You need it whenever you want to change your settings, so save it safely.\n"
-                f"- If you lose it, enter your email address at {config.PUBLIC_URL} and we will "
-                "send it to you again.\n\n"
-                "If you did not ask for this link, you can ignore this email.\n\n"
-                "Best regards,\nPercy")
+                f"{intro}\n{settings_link(user)}\n\n"
+                "Important: please keep this email.\n"
+                "- This link is personal. Please do not share or forward it, because anyone who has it "
+                "can open and change your settings without a password.\n"
+                "- You will need it whenever you wish to change your settings.\n"
+                f"- If you lose it, please enter your email address at {config.PUBLIC_URL}. Percy will "
+                "then send it to you again.\n\n"
+                "If you did not request this link, please ignore this email.")
     update(user["id"], last_link_at=config.now().isoformat())
 
 

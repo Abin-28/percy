@@ -16,10 +16,11 @@ def send_alerts() -> None:
         mails = database.fetch_all(
             "SELECT * FROM emails WHERE user_id = ? AND label = 'urgent' AND alerted = 0", user["id"])
         for mail in mails:
-            text = f"From: {mail['sender']}\nSubject: {mail['subject']}\n\n{mail['summary']}"
+            text = ("You have received an email that requires your immediate attention.\n\n"
+                    f"From: {mail['sender']}\nSubject: {mail['subject']}\n\n{mail['summary']}")
             if mail["deadline"]:
                 text += f"\nDeadline: {mail['deadline']}"
-            if notify.send(user, "URGENT EMAIL", text):
+            if notify.send(user, f"Urgent email: {mail['subject']}", text):
                 database.execute("UPDATE emails SET alerted = 1 WHERE id = ?", mail["id"])
 
 

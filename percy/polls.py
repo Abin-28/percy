@@ -35,14 +35,14 @@ def start(user, title: str, slots: list[tuple], required: list[str], optional: l
     for email in required + optional:
         token = _add_voter(poll_id, email, email in required)
         _try_to_mail(email, f"Choose a time: {title}",
-                     f"Hello,\n\nPercy, the email assistant of {user['email']}, is looking for a "
-                     f"meeting time for \"{title}\".\n\nPlease choose a time within 24 hours:\n"
+                     f"On behalf of {user['email']}, Percy is arranging the meeting \"{title}\".\n\n"
+                     "Please choose a suitable time within 24 hours:\n"
                      f"{config.PUBLIC_URL}/vote/{token}\n\n"
-                     f"These people are invited:\n{people}\n\n"
-                     f"Is someone missing? Please write to {user['email']} again, with a new subject "
-                     "and with everybody in To or Cc.\n\nBest regards,\nPercy")
-    notify.send(user, "Meeting poll started", f"Percy asked for a time for \"{title}\": "
-                                              f"{', '.join(required + optional)}")
+                     f"The following people are invited:\n{people}\n\n"
+                     f"If someone is missing, please write to {user['email']} again, with a new subject "
+                     "and with all participants in To or Cc.")
+    notify.send(user, "Meeting poll started", f"Percy has asked the following people to choose a time for "
+                                              f"\"{title}\":\n{', '.join(required + optional)}")
     log.info("Sent a meeting poll to %s people for user %s", len(required + optional), user["id"])
 
 
@@ -147,9 +147,10 @@ def _ask_for_approval(user, poll, voters: list) -> None:
 
     token = secrets.token_urlsafe(24)
     until = min(config.now() + APPROVAL_TIME, slots[chosen][0] - timedelta(hours=1))
-    text = (f"Percy found a time for \"{poll['title']}\":\n{slot_text(slots[chosen])}\n"
-            f"With: {', '.join(voter['email'] for voter in voters)}\n\n"
-            f"Is this time OK? If you do not answer by {until:%A, %H:%M}, Percy books it.")
+    text = (f"Percy has found a time for the meeting \"{poll['title']}\":\n{slot_text(slots[chosen])}\n"
+            f"Participants: {', '.join(voter['email'] for voter in voters)}\n\n"
+            f"Is this time convenient for you? If you do not answer by {until:%A, %H:%M}, Percy will "
+            "book the meeting.")
     if notify.ask_for_approval(user, text, token):  # otherwise: try again in the next round
         database.execute(
             "UPDATE polls SET status = 'approval', chosen = ?, approval_token = ?, approve_until = ? "
@@ -160,16 +161,17 @@ def _ask_for_approval(user, poll, voters: list) -> None:
 def _cancel(user, poll, voters: list) -> None:
     database.execute("UPDATE polls SET status = 'failed' WHERE id = ?", poll["id"])
     for voter in voters:
-        _try_to_mail(voter["email"], f"No meeting yet: {poll['title']}",
-                     f"Hello,\n\nthe chosen time for \"{poll['title']}\" does not suit "
-                     f"{user['email']}. Please write to them directly to find another time.\n\n"
-                     "Best regards,\nPercy")
+        _try_to_mail(voter["email"], f"Meeting not confirmed: {poll['title']}",
+                     f"Unfortunately, the chosen time for the meeting \"{poll['title']}\" is not "
+                     f"convenient for {user['email']}. No meeting has been booked.\n\n"
+                     f"Please contact {user['email']} directly to arrange another time.")
     log.info("User %s declined a meeting", user["id"])
 
 
 def _fail(user, poll) -> None:
     database.execute("UPDATE polls SET status = 'failed' WHERE id = ?", poll["id"])
-    notify.send(user, "No meeting time found", f"Please arrange \"{poll['title']}\" yourself.")
+    notify.send(user, "No meeting time found", f"Unfortunately, Percy could not find a suitable time for "
+                                               f"\"{poll['title']}\". Please arrange this meeting yourself.")
 
 
 # ---------------------------------------------------------------- 4. booking
@@ -189,10 +191,11 @@ def _book(user, poll, voters: list) -> None:
     for email in people:
         if not _add_to_calendar(email, title, slot, description):
             _try_to_mail(email, f"Meeting confirmed: {title}",
-                         f"Hello,\n\nthe meeting \"{title}\" with {user['email']} takes place on\n"
-                         f"{slot_text(slot)}\n\nBest regards,\nPercy",
+                         f"The meeting \"{title}\" with {user['email']} has been confirmed:\n"
+                         f"{slot_text(slot)}\n\nPlease find the calendar invitation in this email.",
                          calendar_invite=invitation(title, *slot, email))
-    notify.send(user, "Meeting booked", f"{title}\n{slot_text(slot)}\nWith: {', '.join(people)}")
+    notify.send(user, "Meeting booked", f"The following meeting has been added to your calendar:\n\n"
+                                        f"{title}\n{slot_text(slot)}\nParticipants: {', '.join(people)}")
     log.info("Booked a meeting for user %s", user["id"])
 
 

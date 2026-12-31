@@ -38,19 +38,19 @@ def write_digest(mails: list) -> str:
     The language model only shortens the mails that are for information.
     """
     if not mails:
-        return "No new emails since the last digest."
+        return "You have received no new emails since the last digest."
 
     groups = {label: [mail for mail in mails if mail["label"] == label]
               for label in ("urgent", "action", "unknown", "fyi", "noise")}
-    sections = [f"New emails: {len(mails)}"]
+    sections = [f"Please find below the summary of your new emails. Total: {len(mails)}"]
     for label, heading in (("urgent", "URGENT"), ("action", "ACTION NEEDED"),
-                           ("unknown", "PLEASE CHECK YOURSELF (Percy could not read these)")):
+                           ("unknown", "PLEASE REVIEW (Percy could not assess these emails)")):
         if groups[label]:
             sections.append(heading + "\n" + "\n".join(_line(mail) for mail in groups[label]))
     if groups["fyi"]:
         sections.append("FOR YOUR INFORMATION\n" + _shorten(groups["fyi"]))
     if groups["noise"]:
-        sections.append(f"Unimportant emails left out: {len(groups['noise'])}")
+        sections.append(f"Unimportant emails not listed: {len(groups['noise'])}")
     return "\n\n".join(sections)
 
 

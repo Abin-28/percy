@@ -45,7 +45,7 @@ def _message_received(message: dict) -> None:
         users.update(user["id"], telegram_chat_id=str(message["chat"]["id"]),
                      telegram_code=secrets.token_hex(16))  # the old link works only once
         notify.send(users.find(id=user["id"]), "Percy is connected",
-                    "You will receive your urgent alerts and digests here.")
+                    "You will receive your urgent alerts and your digests in this chat.")
 
 
 def _button_pressed(button: dict) -> None:
