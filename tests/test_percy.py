@@ -1,4 +1,5 @@
 """Tests of the complete flow. Run from the project folder: python -m pytest"""
+import json
 import sqlite3
 from datetime import date, datetime, time, timedelta
 from email.message import EmailMessage
@@ -8,8 +9,9 @@ from fastapi.testclient import TestClient
 
 import run
 from conftest import make_user
-from percy import alerts, approvals, config, database, dates, digest, google_calendar, llm
-from percy import mailbox, mailer, notify, polls, telegram_bot, users, web, worker
+from evaluation import evaluate
+from percy import alerts, approvals, attachments, config, database, dates, digest, google_calendar
+from percy import llm, mailbox, mailer, notify, polls, telegram_bot, users, web, worker
 
 
 REAL_DELETE_FORWARDED = mailbox.delete_forwarded  # conftest.py replaces it with a fake
@@ -575,8 +577,48 @@ def test_mail_forwarded_by_hand(user, model, prefix, line):
     assert (mail["user_id"], mail["sender"], mail["subject"]) == (user["id"], "dean@thws.de", "Budget")
 
 
-def test_broken_pdf_is_ignored():
-    assert mailbox.pdf_to_text(b"not a pdf") == ""
+def test_evaluation_counts_right_and_wrong_answers():
+    def answer(kind, expected, got):
+        return {"kind": kind, "expected": expected, "got": got, "seconds": 2,
+                "expected_scheduling": "none", "got_scheduling": "none"}
+    scores = evaluate.calculate_scores([
+        answer("real", "urgent", "urgent"), answer("real", "urgent", "fyi"),
+        answer("with files", "noise", "urgent"), answer("synthetic", "fyi", "no answer")])
+    urgent = scores["kinds"]["all"]["labels"]["urgent"]
+    assert (urgent["precision"], urgent["recall"]) == (0.5, 0.5)
+    assert scores["kinds"]["all"]["accuracy"] == 0.25 and scores["kinds"]["real"]["accuracy"] == 0.5
+
+
+def test_dataset_parts_do_not_share_mails():
+    parts = [(config.ROOT / "dataset" / f"{name}.jsonl").read_text(encoding="utf-8").splitlines()
+             for name in ("train", "validation", "test")]
+    groups = [{json.loads(line)["group"] for line in part} for part in parts]
+    assert not (groups[0] & groups[1] or groups[0] & groups[2] or groups[1] & groups[2])
+
+
+def test_broken_and_unknown_files_only_give_their_name():
+    assert attachments.read("a.pdf", b"not a pdf") == "File: a.pdf (cannot be read)"
+    assert attachments.read("virus.exe", b"MZ") == "File: virus.exe (cannot be read)"
+
+
+@pytest.mark.parametrize("name, words", [
+    ("exam_note.pdf", "tell us by 11:30"), ("scan_court.pdf", "14:00"),
+    ("agreement_draft.docx", "Who owns the results?"), ("open_items.xlsx", "today 16:00"),
+    ("speaker_info.pptx", "biography"), ("card_statement.csv", "Sao Paulo"),
+    ("lab_display.jpg", "GAS LEAK"), ("colloquium.ics", "20260514T100000")])
+def test_every_file_type_can_be_read(name, words):
+    file = config.ROOT / "dataset" / "attachments" / name
+    assert words in attachments.read(name, file.read_bytes())
+
+
+def test_attachments_of_a_mail_are_read_but_not_small_logos():
+    message = EmailMessage()
+    message["From"], message["Subject"] = "a@b.de", "Files"
+    message.set_content("See attached")
+    message.add_attachment(b"Meeting at 9", maintype="text", subtype="plain", filename="note.txt")
+    message.add_attachment(b"tiny", maintype="image", subtype="png", filename="logo.png")
+    text = mailbox.parse(message.as_bytes()).attachment_text
+    assert "Meeting at 9" in text and "logo" not in text
 
 
 def test_every_mail_has_a_formal_greeting_and_signature():
