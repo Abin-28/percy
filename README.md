@@ -186,10 +186,12 @@ before you continue.
 1. Open http://127.0.0.1:8000, enter the professor's address, and click **Send me my link**.
 2. Open the link in the email "Set up Percy" on the same computer. Look in the spam folder if the
    email is not there.
-3. Choose the digest times and **Telegram**, and click **Save settings**.
-4. Click **Open the Percy bot** and press **Start**. "Percy is connected" arrives within a minute.
-   Until then, Percy writes by email.
-5. Click **Show me how** and follow the guide with pictures. In short:
+3. The setup has five steps: **Forward email, Digest times, What is urgent, Notifications, Calendar**.
+   Go through them with **Continue** and click **Save settings** at the end. Leave the calendar boxes
+   empty for now. Later, the same link shows all settings as tiles, each with a **Change** button.
+4. In **Notifications**, choose **Telegram**, click **Open the bot** and press **Start**. "Percy is
+   connected" arrives within a minute. Until then, Percy writes by email.
+5. In **Forward email**, click **Show me how** and follow the guide with pictures. In short:
    1. In the professor's Gmail, click the **gear icon > See all settings > Forwarding and POP/IMAP**.
    2. Click **Add a forwarding address** and enter Percy's address.
    3. Percy sends an email with Google's confirmation link. Open it and click **Confirm**. This only
@@ -245,7 +247,7 @@ The key works like a password. Never share it. Git ignores it.
 
 **Every user** (here: the professor):
 
-1. On the settings page, click **Show me how** in section 5 and follow the guide with pictures. In
+1. On the settings page, open **Calendar**, click **Show me how** and follow the guide with pictures. In
    short:
    1. Open Google Calendar with the same address with which you signed up at Percy.
    2. Under **My calendars**, click the three dots next to your own calendar, then **Settings and
@@ -254,7 +256,7 @@ The key works like a password. Never share it. Git ignores it.
       `gserviceaccount.com`. Choose **Make changes (see private events as
       free/busy)** and click **Send**. The "See ..." choices are not enough.
 2. Click **Check again** in the guide until it says "Percy can open your calendar".
-3. Back on the settings page, tick both boxes in section 5 and save.
+3. Back on the settings page, open **Calendar**, tick both boxes and save.
 
 Then test it:
 
