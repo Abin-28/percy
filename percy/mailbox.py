@@ -1,7 +1,7 @@
 """Read new mail from Percy's Gmail account (IMAP) and turn it into Mail objects.
 
-The mailbox is opened read-only. Percy remembers the number (UID) of the last mail it
-handled, so it never changes or deletes anything in the mailbox.
+Percy remembers the number (UID) of the last mail it handled. Reading changes nothing in the
+mailbox. Only delete_forwarded() does: it moves old forwarded mail to the bin.
 """
 import hashlib
 import imaplib
@@ -9,7 +9,7 @@ import io
 import logging
 import re
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 from email import message_from_bytes, policy
 from email.utils import getaddresses, parsedate_to_datetime
 from html.parser import HTMLParser
@@ -39,10 +39,10 @@ class Mail:
     attachment_text: str    # text of PDF and calendar attachments
 
 
-def _open_inbox() -> imaplib.IMAP4_SSL:
+def _open_inbox(readonly: bool = True) -> imaplib.IMAP4_SSL:
     inbox = imaplib.IMAP4_SSL("imap.gmail.com", timeout=60)
     inbox.login(config.PERCY_EMAIL, config.PERCY_APP_PASSWORD)
-    inbox.select("INBOX", readonly=True)
+    inbox.select("INBOX", readonly=readonly)
     return inbox
 
 
@@ -60,6 +60,31 @@ def read_new(last_uid: int):
         new_uids = sorted(uid for uid in uids if uid > last_uid)[:config.BATCH_SIZE]
         mails = [(uid, _download(inbox, uid)) for uid in new_uids]
     yield from mails
+
+
+def delete_forwarded(last_uid: int, days: int) -> int:
+    """Move forwarded mail that is older than this many days to the bin. Returns how many.
+
+    Newer mail than last_uid is not touched, because Percy has not handled it yet. Other mail, for
+    example from Google about this account, stays. Gmail empties the bin after 30 days.
+    """
+    before = config.now() - timedelta(days=days)
+    with _open_inbox(readonly=False) as inbox:
+        old_uids = _search(inbox, f"UID 1:{last_uid} BEFORE {before:%d-%b-%Y}")
+        forwarded = [uid for uid in old_uids if _is_forwarded(inbox, uid)]
+        for uid in forwarded:
+            status, _ = inbox.uid("store", str(uid), "+X-GM-LABELS", r"(\Trash)")  # Gmail's own command
+            if status != "OK":
+                raise RuntimeError("Gmail refused to delete a mail")
+    return len(forwarded)
+
+
+def _is_forwarded(inbox, uid: int) -> bool:
+    _, data = inbox.uid("fetch", str(uid), "(BODY.PEEK[HEADER])")
+    if not data or not data[0]:
+        return False
+    headers = message_from_bytes(data[0][1], policy=policy.default)
+    return bool(_forwarded_by(headers) or FORWARD_PREFIX.match(str(headers["Subject"] or "")))
 
 
 def _search(inbox, criteria: str) -> list[int]:

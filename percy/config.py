@@ -39,6 +39,7 @@ TIMEZONE = ZoneInfo(os.getenv("TIMEZONE", "Europe/Berlin"))
 CHECK_EVERY_SECONDS = int(os.getenv("CHECK_EVERY_SECONDS", "60"))
 BATCH_SIZE = int(os.getenv("BATCH_SIZE", "100"))
 KEEP_DAYS = int(os.getenv("KEEP_DAYS", "7"))
+DELETE_MAIL_DAYS = int(os.getenv("DELETE_MAIL_DAYS", "3"))   # 0 = never delete mail
 
 
 def now() -> datetime:

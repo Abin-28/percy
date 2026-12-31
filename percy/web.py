@@ -160,6 +160,7 @@ def _about(user) -> dict:
         "telegram_link": notify.telegram_link(user),
         "whatsapp_link": notify.whatsapp_link(),
         "keep_days": config.KEEP_DAYS,
+        "delete_mail_days": config.DELETE_MAIL_DAYS,
     }
 
 

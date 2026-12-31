@@ -1,6 +1,8 @@
 <p>Percy never stores the text of your emails, only sender, subject and a short summary for
-  {{ keep_days }} days. A language model on our own computer reads them. The mail itself stays in Percy's
-  Gmail inbox, and alerts and digests pass through the app you chose.</p>
+  {{ keep_days }} days. A language model on our own computer reads them. Alerts and digests
+  pass through the app you chose. {% if delete_mail_days %}Percy bins your forwarded mail after
+  {{ delete_mail_days }} days, and Gmail erases it 30 days later.{% else %}The mail itself stays in
+  Percy's Gmail inbox.{% endif %}</p>
 <form method="post" action="/settings/{{ user.token }}/delete"
       onsubmit="return confirm('Delete your settings and all summaries?')">
   <button class="danger">Delete my account</button>

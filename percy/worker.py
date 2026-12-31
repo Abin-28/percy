@@ -20,8 +20,8 @@ def run_forever() -> None:
 
 def run_once() -> None:
     """One round. A step that fails is logged and does not stop the others."""
-    for step in (read_new_mail, alerts.send_alerts,
-                 digest.send_due_digests, polls.continue_polls, database.delete_old_data):
+    for step in (read_new_mail, alerts.send_alerts, digest.send_due_digests, polls.continue_polls,
+                 database.delete_old_data, delete_old_mail):
         try:
             step()
         except llm.LLMUnavailable as error:
@@ -45,6 +45,17 @@ def read_new_mail() -> None:
             log.exception("Skipped mail %s", uid)
         database.set_state("last_uid", uid)
         digest.send_due_digests()  # must not wait until a long batch is done
+
+
+def delete_old_mail() -> None:
+    """Once a day: clean up Percy's mailbox."""
+    last_uid = database.get_state("last_uid")
+    today = f"{config.now():%Y-%m-%d}"
+    if not config.DELETE_MAIL_DAYS or last_uid is None or database.get_state("last_cleanup") == today:
+        return
+    count = mailbox.delete_forwarded(int(last_uid), config.DELETE_MAIL_DAYS)
+    database.set_state("last_cleanup", today)
+    log.info("Moved %s old forwarded mails to the bin", count)
 
 
 def handle_mail(raw: bytes) -> None:

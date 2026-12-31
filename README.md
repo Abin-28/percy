@@ -370,8 +370,9 @@ The tests use fakes for Gmail, Telegram, Google and the language model.
 - The language model runs on our own computer. Mail text is not sent to an AI company.
 - The text of mails is never stored in the database. Sender, subject and summary are deleted after
   7 days (`KEEP_DAYS`). Users can delete everything on their settings page.
-- The mail itself stays in Percy's Gmail inbox, because Percy opens it read-only. Delete old mail
-  there by hand.
+- Once a day, Percy moves forwarded mail that is older than 3 days (`DELETE_MAIL_DAYS`, 0 = never) to
+  the bin of its own Gmail account. Gmail deletes it for good 30 days later. Percy only does this with
+  mail it has already handled. Other mail in the account and the user's own mailbox are not touched.
 - Alerts and digests pass through Telegram, WhatsApp or Gmail, which are outside services.
 - Mail text is treated as data in every prompt. A mail can at most cause a wrong label or, if the
   user allowed it, a calendar entry or a meeting poll.

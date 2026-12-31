@@ -12,6 +12,9 @@ from percy import alerts, approvals, config, database, dates, digest, google_cal
 from percy import mailbox, mailer, notify, polls, telegram_bot, users, web, worker
 
 
+REAL_DELETE_FORWARDED = mailbox.delete_forwarded  # conftest.py replaces it with a fake
+
+
 def raw_mail(user, sender="dean@thws.de", subject="Hello", body="Text", to=None, cc=None):
     """A mail as Gmail forwards it: the original mail plus the forwarding headers."""
     message = EmailMessage()
@@ -142,6 +145,43 @@ def test_broken_mail_does_not_block_the_next_one(user, model, monkeypatch):
     monkeypatch.setattr(mailbox, "read_new", lambda last: [(6, None), (7, raw_mail(user))])
     worker.read_new_mail()
     assert len(saved_mails()) == 1 and database.get_state("last_uid") == "7"
+
+
+def test_mailbox_is_cleaned_once_a_day(outside_world, monkeypatch):
+    worker.delete_old_mail()
+    assert not outside_world.cleanups, "Percy has not handled any mail yet"
+    database.set_state("last_uid", 9)
+    worker.delete_old_mail()
+    worker.delete_old_mail()
+    assert outside_world.cleanups == [(9, 3)]
+    outside_world.set_time("2026-12-31T10:00")
+    monkeypatch.setattr(config, "DELETE_MAIL_DAYS", 0)
+    worker.delete_old_mail()
+    assert len(outside_world.cleanups) == 1, "0 means never"
+
+
+def test_only_old_forwarded_mail_goes_to_the_bin(user, monkeypatch):
+    own = b"Delivered-To: percy@gmail.com\r\nSubject: Security alert\r\n\r\n"
+    by_hand = b"Delivered-To: percy@gmail.com\r\nSubject: Fwd: Budget\r\n\r\n"
+    mails, calls = {1: raw_mail(user), 2: own, 3: by_hand}, []
+
+    class Inbox:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def uid(self, command, *args):
+            calls.append((command, *args))
+            if command == "search":
+                return "OK", [b"1 2 3"]
+            return "OK", [(b"", mails[int(args[0])])]
+
+    monkeypatch.setattr(mailbox, "_open_inbox", lambda readonly: Inbox())
+    assert REAL_DELETE_FORWARDED(last_uid=9, days=3) == 2
+    assert calls[0][2] == "UID 1:9 BEFORE 27-Dec-2026"
+    assert [call[1] for call in calls if call[0] == "store"] == ["1", "3"]
 
 
 def test_google_confirmation_is_passed_on(user, model, outside_world):
