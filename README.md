@@ -40,7 +40,8 @@ Website (web.py): homepage --> email with a secret link --> settings page
 | `percy/config.py` | Settings from the `.env` file |
 | `percy/database.py` | SQLite tables and helpers |
 | `percy/users.py` | Users and their secret links |
-| `percy/mailbox.py` | Reads Gmail (IMAP), including PDF and calendar attachments |
+| `percy/mailbox.py` | Reads Gmail (IMAP) |
+| `percy/attachments.py` | Reads attached PDF, Word, Excel, PowerPoint, CSV and picture files |
 | `percy/mailer.py` | Sends mail (SMTP) |
 | `percy/llm.py` | Prompts and answers of the local model |
 | `percy/dates.py` | Turns words such as "next Friday, 2 pm" into a date and time |
@@ -54,7 +55,8 @@ Website (web.py): homepage --> email with a secret link --> settings page
 | `percy/polls.py` | Voting, approval, booking, invitations |
 | `percy/approvals.py` | Saves the user's yes or no |
 | `percy/web.py`, `templates/`, `static/` | The website |
-| `dataset/` | 1,000 labelled mails for training and testing |
+| `evaluation/` | Tests a model and compares the results |
+| `dataset/` | 1,120 labelled mails for training and testing |
 | `tests/` | Automatic tests |
 
 ## How a meeting is arranged
@@ -342,11 +344,22 @@ restart Percy.
 | Percy cannot open the calendar | Check that the Google Calendar API is enabled and that the calendar is shared with a "Make changes" permission. Wait a minute and try again |
 | The settings link is lost | Enter the address on the homepage. Percy sends the same link again |
 
-## Dataset
+## Dataset and evaluation
 
-`dataset/` has 1,000 labelled emails: 697 for training, 103 for validation and 200 for the test. 710 are
-real mails from the public Enron archive and 290 are synthetic. An AI model drafted the labels, so the team
-must check at least the test mails in `label_check.csv`. Details are in `dataset/README.md`.
+`dataset/` has 1,120 labelled emails: 756 for training, 115 for validation and 249 for the test. 710 are
+real mails from the public Enron archive and 410 are synthetic, 120 of them with an attached file. An AI model
+drafted the labels, so the team must check at least the test mails in `label_check.csv`. Details are in
+`dataset/README.md`.
+
+```
+python -m evaluation.evaluate                      tests the model from the .env file
+python -m evaluation.evaluate --model qwen3:4b     tests another model
+python -m evaluation.evaluate --limit 20           a quick try with 20 mails
+python -m evaluation.compare                       one table with all saved results
+```
+
+The scores are shown for all mails, and separately for real, synthetic and attachment mails. The most important number
+is **urgent recall**: how many of the urgent mails were found. Every answer is saved in `evaluation/results/`.
 
 ## Tests
 
@@ -372,6 +385,9 @@ The tests use fakes for Gmail, Telegram, Google and the language model.
 
 ## Known limits
 
+- Percy reads the first 5 attachments of a mail and the first 2,000 characters of their text. In photos and scans,
+  the text recognition makes mistakes, especially with German umlauts and handwriting. Old Word and Excel files (`.doc`,
+  `.xls`), videos and zip files are not read, only their names.
 - Users must sign up with exactly the address from which they forward.
 - The small model makes mistakes, and it needs a few seconds up to half a minute per mail on
   our test laptop. Percy handles one mail after the other, so a large batch takes long.
