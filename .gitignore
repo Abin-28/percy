@@ -45,3 +45,7 @@ docs/plan.png
 *.db-journal
 
 .pytest_cache/
+
+# Training files that are created again at any time
+training/percy_training.zip
+training/Modelfile
