@@ -1,0 +1,7 @@
+<p>Percy never stores the text of your emails, only sender, subject and a short summary for
+  {{ keep_days }} days. A language model on our own computer reads them. The mail itself stays in Percy's
+  Gmail inbox, and alerts and digests pass through the app you chose.</p>
+<form method="post" action="/settings/{{ user.token }}/delete"
+      onsubmit="return confirm('Delete your settings and all summaries?')">
+  <button class="danger">Delete my account</button>
+</form>

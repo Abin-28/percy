@@ -1,0 +1,95 @@
+{# What a user sees after the setup: every setting as a tile. #}
+{% extends "base.html" %}
+{% block title %}Percy settings{% endblock %}
+{% block corner %}{{ user.email }}{% endblock %}
+
+{% macro change(step, name) %}
+<a class="button quiet" href="?step={{ step }}" aria-label="Change {{ name }}">Change</a>
+{% endmacro %}
+
+{% block content %}
+<div class="row between">
+  <h1>{{ "Percy is on duty." if works else "Percy is ready." }}</h1>
+  {% if saved %}<p class="saved" role="status">Your settings are saved.</p>{% endif %}
+</div>
+
+{% if not works %}
+<div class="tile tint row">
+  <span class="grow"><strong>No email from you in the last {{ keep_days }} days.</strong> Did you already
+    set up the forwarding in Gmail?</span>
+  <a class="button" href="/settings/{{ user.token }}/forwarding" target="_blank">Show me how</a>
+</div>
+{% endif %}
+
+<div class="overview">
+  <section class="tile orange">
+    <div class="row between"><h2>Emails</h2> {{ change(1, "emails") }}</div>
+    {% if user.mail_scope == "all" %}
+    <p class="value">Everything I forward</p>
+    <p>Forwarded to {{ percy_address }}</p>
+    {% else %}
+    <p class="value">Only some senders</p>
+    <p>{{ user.allowed_senders.split() | join(", ") }}</p>
+    {% endif %}
+  </section>
+
+  <section class="tile black">
+    <div class="row between"><h2>Digest times</h2> {{ change(2, "digest times") }}</div>
+    <p class="value">{{ user.digest_times.split(",") | join(", ") }}</p>
+    <p>Every day</p>
+  </section>
+
+  <section class="tile grey">
+    <div class="row between"><h2>What is urgent</h2> {{ change(3, "what is urgent") }}</div>
+    <p class="value">{{ "Your own rules" if user.urgency_rules else "Percy's own judgement" }}</p>
+    <p>{{ user.urgency_rules | truncate(120) }}</p>
+  </section>
+
+  <section class="tile grey">
+    <div class="row between"><h2>Notifications</h2> {{ change(4, "notifications") }}</div>
+    {% if user.channel == "telegram" %}
+    <p class="value">Telegram</p>
+    {% if user.telegram_chat_id %}
+    <p>Connected</p>
+    {% else %}
+    <p>Not connected yet, so Percy writes to you by email.
+      {% if telegram_link %}<a href="{{ telegram_link }}" target="_blank" rel="noreferrer">Open the Percy
+      bot</a> and press Start.{% endif %}</p>
+    {% endif %}
+    {% elif user.channel == "whatsapp" %}
+    <p class="value">WhatsApp</p>
+    <p>{{ user.whatsapp_number }}{% if whatsapp_link %}<br>
+      <a href="{{ whatsapp_link }}" target="_blank" rel="noreferrer">Open WhatsApp</a> and send the
+      message every day.{% endif %}</p>
+    {% else %}
+    <p class="value">Email</p>
+    <p>{{ user.email }}</p>
+    {% endif %}
+  </section>
+
+  <section class="tile white">
+    <div class="row between"><h2>Quiet hours</h2> {{ change(4, "quiet hours") }}</div>
+    {% if user.quiet_start %}
+    <p class="value">{{ user.quiet_start }} to {{ user.quiet_end }}</p>
+    <p>Urgent alerts wait until the end.</p>
+    {% else %}
+    <p class="value">None</p>
+    <p>Alerts arrive at any time.</p>
+    {% endif %}
+  </section>
+
+  <section class="tile orange">
+    <div class="row between"><h2>Calendar</h2> {{ change(5, "calendar") }}</div>
+    {% if user.use_calendar %}
+    <p class="value">Google Calendar</p>
+    <p>{{ "Adds dates and arranges meetings" if user.auto_meetings else "Adds dates only" }}</p>
+    {% else %}
+    <p class="value">Not used</p>
+    <p>Percy does not add dates.</p>
+    {% endif %}
+  </section>
+</div>
+<section class="row your-data" aria-label="Your data">
+  {% include "your_data.html" %}
+</section>
+{% endblock %}

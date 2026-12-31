@@ -43,18 +43,23 @@ def unknown_link(request: Request):
 
 @app.get("/")
 def home(request: Request):
-    return templates.TemplateResponse(request, "home.html")
+    return _home_page(request)
 
 
 @app.post("/")
 def request_link(request: Request, background: BackgroundTasks, email: str = Form("")):
     email = email.strip().lower()
     if not users.is_email(email):
-        return templates.TemplateResponse(
-            request, "home.html", {"error": "Please enter a valid email address."}, status_code=400)
+        return _home_page(request, "Please enter a valid email address.", 400)
     background.add_task(_send_link, email)
     # The same answer for new and existing users, so nobody can find out who uses Percy.
-    return message_page(request, "Check your inbox", f"We sent your personal Percy link to {email}.")
+    return message_page(request, "Check your inbox", f"We sent your personal Percy link to {email}. "
+                        "Keep it private, because it opens your settings without a password.")
+
+
+def _home_page(request: Request, error: str = "", status: int = 200):
+    return templates.TemplateResponse(request, "home.html", {
+        "error": error, "has_whatsapp": bool(config.TWILIO_ACCOUNT_SID)}, status_code=status)
 
 
 def _send_link(email: str) -> None:
@@ -67,11 +72,14 @@ def _send_link(email: str) -> None:
 # ---------------------------------------------------------------- settings
 
 @app.get("/settings/{token}")
-def show_settings(request: Request, token: str, saved: bool = False):
+def show_settings(request: Request, token: str, step: int = 0, saved: bool = False):
+    """The overview. In the first setup, or to change something, one of the five steps."""
     user = users.find(token=token)
     if user is None:
         return unknown_link(request)
-    return _settings_page(request, user, dict(user), saved=saved)
+    if user["active"] and not 1 <= step <= 5:
+        return templates.TemplateResponse(request, "overview.html", {**_about(user), "saved": saved})
+    return _steps_page(request, user, dict(user), step=step if 1 <= step <= 5 else 1)
 
 
 @app.post("/settings/{token}")
@@ -100,7 +108,8 @@ def save_settings(
     }
     errors = _find_errors(user, values)
     if errors:
-        return _settings_page(request, user, {**dict(user), **values}, errors=errors, status=400)
+        first_wrong_step = errors[0][0]
+        return _steps_page(request, user, {**dict(user), **values}, first_wrong_step, errors, 400)
 
     if not user["active"]:  # first setup: the first digest covers the mail from now on
         values.update(active=1, last_digest_at=config.now().isoformat())
@@ -142,41 +151,49 @@ def delete_account(request: Request, token: str):
                         "Please also remove the forwarding rule in your mailbox.")
 
 
-def _settings_page(request, user, values: dict, errors=(), saved=False, status=200):
-    return templates.TemplateResponse(request, "settings.html", {
-        "user": user, "values": values, "errors": errors, "saved": saved,
-        "times": (values["digest_times"].split(",") + ["", "", ""])[:3],
-        "percy_address": config.PERCY_EMAIL,
+def _about(user) -> dict:
+    """What both the overview and the steps show."""
+    return {
+        "user": user,
         "works": _forwarding_works(user),
+        "percy_address": config.PERCY_EMAIL,
         "telegram_link": notify.telegram_link(user),
-        "has_whatsapp": bool(config.TWILIO_ACCOUNT_SID),
         "whatsapp_link": notify.whatsapp_link(),
-        "calendar_address": google_calendar.percy_calendar_address(),
         "keep_days": config.KEEP_DAYS,
+    }
+
+
+def _steps_page(request, user, values: dict, step: int, errors=(), status=200):
+    return templates.TemplateResponse(request, "settings.html", {
+        **_about(user), "values": values, "step": step, "errors": errors,
+        "times": (values["digest_times"].split(",") + ["", "", ""])[:3],
+        "has_whatsapp": bool(config.TWILIO_ACCOUNT_SID),
+        "calendar_address": google_calendar.percy_calendar_address(),
     }, status_code=status)
 
 
-def _find_errors(user, values: dict) -> list[str]:
+def _find_errors(user, values: dict) -> list[tuple[int, str]]:
+    """Every error with the number of its step."""
     errors = []
     times = values["digest_times"].split(",")
     if not all(TIME.fullmatch(time) for time in times):
-        errors.append("Please choose at least one digest time.")
+        errors.append((2, "Please choose at least one digest time."))
     if values["mail_scope"] not in ("all", "selected"):
-        errors.append("Please choose which emails Percy should read.")
+        errors.append((1, "Please choose which emails Percy should read."))
     if values["mail_scope"] == "selected" and not values["allowed_senders"]:
-        errors.append("Please enter at least one sender, or choose all emails.")
+        errors.append((1, "Please enter at least one sender, or choose all emails."))
     if values["channel"] not in ("telegram", "whatsapp", "email"):
-        errors.append("Please choose where you want to be notified.")
+        errors.append((4, "Please choose where you want to be notified."))
     if values["channel"] == "whatsapp" and not PHONE.fullmatch(values["whatsapp_number"]):
-        errors.append("Please enter your WhatsApp number with country code, like +4915112345678.")
+        errors.append((4, "Please enter your WhatsApp number with country code, like +4915112345678."))
     quiet = [values["quiet_start"], values["quiet_end"]]
     if any(quiet) and not all(TIME.fullmatch(time) for time in quiet):
-        errors.append("Please enter both the start and the end of your quiet hours.")
+        errors.append((4, "Please enter both the start and the end of your quiet hours."))
     if quiet[0] and quiet[0] == quiet[1]:
-        errors.append("The start and the end of your quiet hours must be different.")
+        errors.append((4, "The start and the end of your quiet hours must be different."))
     if values["use_calendar"] and not _calendar_works(user["email"]):
-        errors.append("Percy cannot open your calendar yet. Click \"Show me how\" in section 5.")
-    return errors
+        errors.append((5, "Percy cannot open your calendar yet. Click \"Show me how\" first."))
+    return sorted(errors)
 
 
 def _calendar_works(email: str) -> bool:
