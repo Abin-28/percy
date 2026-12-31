@@ -558,6 +558,21 @@ def test_setup_from_homepage_to_saved_settings(outside_world):
     assert user["active"] and user["digest_times"] == "09:00"
 
 
+def test_errors_open_the_first_wrong_step(user):
+    wrong = {**SETTINGS, "channel": "whatsapp", "whatsapp_number": "123", "digest_time": [""]}
+    page = TestClient(web.app).post(f"/settings/{user['token']}", data=wrong).text
+    assert 'data-start="2"' in page and page.count('role="alert"') == 2
+
+
+def test_setup_first_and_overview_afterwards(user):
+    client = TestClient(web.app)
+    new = users.create("new@gmail.com")
+    assert 'data-start="1"' in client.get(f"/settings/{new['token']}").text
+    page = f"/settings/{user['token']}"
+    assert "Percy is ready" in client.get(page).text
+    assert 'data-start="4"' in client.get(page + "?step=4").text
+
+
 def test_forwarding_guide_shows_whether_it_works(user, model):
     client, page = TestClient(web.app), f"/settings/{user['token']}/forwarding"
     assert "has not received an email from you yet" in client.get(page).text
@@ -610,7 +625,7 @@ def test_link_is_not_sent_twice_in_a_minute(outside_world):
 ])
 def test_wrong_settings_are_refused(user, wrong):
     reply = TestClient(web.app).post(f"/settings/{user['token']}", data={**SETTINGS, **wrong})
-    assert reply.status_code == 400
+    assert reply.status_code == 400 and 'role="alert"' in reply.text
     assert users.find(id=user["id"])["channel"] == "telegram"
 
 
