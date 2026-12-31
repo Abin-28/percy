@@ -1,13 +1,43 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Your inbox, sorted.</h1>
-<p>Percy reads the emails you forward, tells you at once when something is urgent, and sends you a
-  short digest of the rest.</p>
-<form method="post" action="/">
-  <label for="email">Email address</label>
-  <input type="email" id="email" name="email" placeholder="you@example.com" required>
-  {% if error %}<p class="error">{{ error }}</p>{% endif %}
-  <button>Send me my link</button>
-</form>
-<p class="hint">New here? The link starts your setup. Already using Percy? It opens your settings.</p>
+<div class="tiles">
+  <section class="tile orange wide center">
+    <h1>Your inbox, sorted before you open it.</h1>
+    <form method="post" action="/" class="stack narrow">
+      <p class="lead">Urgent emails reach you on Telegram{% if has_whatsapp %} or WhatsApp{% endif %} at
+        once. Everything else waits in one short digest.</p>
+      <label for="email">Your email address</label>
+      <div class="row">
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        <button>Send me my link</button>
+      </div>
+      {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+      <p>New here? The link starts your setup. Already using Percy? It opens your settings.</p>
+    </form>
+  </section>
+
+  <div class="column">
+    <section class="tile black">
+      <h2>Urgent, right now</h2>
+      <p class="example"><strong>Exam room changed</strong><br>The exam starting in 20 minutes was moved
+        to room B2.</p>
+    </section>
+    <section class="tile grey">
+      <h2>Your digest at 18:00</h2>
+      <div class="bar" aria-hidden="true"><span></span><span></span><span></span></div>
+      <dl>
+        <dt>Urgent</dt><dd>2</dd>
+        <dt>Needs an answer</dt><dd>3</dd>
+        <dt>For your information</dt><dd>9</dd>
+      </dl>
+    </section>
+    <section class="tile white with-icon">
+      <svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#111111" stroke-width="4">
+        <rect x="6" y="12" width="52" height="46" rx="8"/><path d="M6 26h52M20 6v12M44 6v12"/>
+        <path d="M22 42l7 7 14-14" stroke="#ff6a00" stroke-width="5"/>
+      </svg>
+      <p><strong>Finds meeting times</strong><br>and asks you before it books.</p>
+    </section>
+  </div>
+</div>
 {% endblock %}

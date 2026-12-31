@@ -1,24 +1,25 @@
 {% extends "base.html" %}
 {% block title %}Forward your email to Percy{% endblock %}
+{% block corner %}{{ user.email }}{% endblock %}
 {% block content %}
+<div class="guide">
+<section class="tile orange">
 <h1>Forward your email to Percy</h1>
 <p>You do this once. It takes about five minutes and only works in a computer's browser, not in the
   Gmail app on your phone.</p>
+{% if works %}<p class="success">Forwarding works. Percy has received your emails.</p>{% endif %}
+</section>
 
-{% if works %}
-<p class="success">Forwarding works. Percy has received your emails.</p>
-{% endif %}
-
-<section>
+<section class="tile grey">
   <h2>1. Copy Percy's address</h2>
   <p class="address" id="address">{{ percy_address }}</p>
   <button type="button" id="copy">Copy address</button>
 </section>
 
-<section>
+<section class="tile grey">
   <h2>2. Add the address in Gmail</h2>
-  <p><a class="button" href="https://mail.google.com/mail/?authuser={{ user.email|urlencode }}"
-        target="_blank" rel="noreferrer">Open Gmail</a></p>
+  <a class="button" href="https://mail.google.com/mail/?authuser={{ user.email|urlencode }}"
+        target="_blank" rel="noreferrer">Open Gmail</a>
   <p>Check that Gmail shows the account <strong>{{ user.email }}</strong>. Click the
     <strong>gear icon</strong> next to your profile picture, then <strong>See all settings</strong>.</p>
   <div class="picture" role="img" aria-label="The gear icon at the top right of Gmail, and the button See all settings below it">
@@ -39,22 +40,22 @@
   <div class="picture" role="img" aria-label="A window with Percy's address in the text field and the button Next">
     <span class="fake-input">{{ percy_address }}</span> <span class="fake-button click-here">Next</span>
   </div>
-  <p class="hint">There is no such button, only an empty text field? Then Gmail did not load the page
+  <p>There is no such button, only an empty text field? Then Gmail did not load the page
     completely. Do not type into the field. Click "Inbox", then open the settings with the gear icon
     again.</p>
 </section>
 
-<section>
+<section class="tile grey">
   <h2>3. Confirm it</h2>
   <p>Wait one or two minutes. Percy sends you an email with a link from Google. Open the link and click
     <strong>Confirm</strong>.</p>
   <div class="picture" role="img" aria-label="An email from Percy with the subject Confirm the forwarding to Percy">
     <strong>Percy</strong> <span class="click-here">Confirm the forwarding to Percy</span>
   </div>
-  <p class="hint">No email? Look in your spam folder.</p>
+  <p>No email? Look in your spam folder.</p>
 </section>
 
-<section>
+<section class="tile grey">
   <h2>4. Choose what Percy gets</h2>
 
   <h3>All new emails</h3>
@@ -78,17 +79,21 @@
   </ol>
 </section>
 
-<section>
+<section class="tile grey">
   <h2>5. Test it</h2>
+  {% if not user.active %}
+  <p>First go back to the tab with your setup and finish it. Percy reads your emails from then on.</p>
+  {% endif %}
   <p>Send an email to {{ user.email }} from another address. Wait about three minutes, then check here.</p>
   {% if works %}
   <p class="success">Forwarding works. Percy has received your emails.</p>
   {% else %}
   <p class="waiting">Percy has not received an email from you yet.</p>
   {% endif %}
-  <p><a class="button" href="">Check again</a></p>
-  <p><a href="/settings/{{ user.token }}">Back to your settings</a></p>
+  <a class="button" href="">Check again</a>
+  {% if user.active %}<a href="/settings/{{ user.token }}">Back to your settings</a>{% endif %}
 </section>
 
+</div>
 <script src="/static/copy.js"></script>
 {% endblock %}
