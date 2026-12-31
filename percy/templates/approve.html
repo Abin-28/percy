@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Approve a meeting{% endblock %}
+{% block content %}
+<h1>Is this time OK?</h1>
+<p>Meeting: <strong>{{ title }}</strong><br>{{ slot }}<br>With: {{ people }}</p>
+<p>If you do not answer in time, Percy books the meeting.</p>
+<form method="post">
+  <button name="answer" value="yes">Yes, book it</button>
+  <button name="answer" value="no" class="danger">No, not at this time</button>
+</form>
+{% endblock %}

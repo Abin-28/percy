@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Percy settings{% endblock %}
+{% block content %}
+<h1>{{ "Your settings" if user.active else "Set up Percy" }}</h1>
+<p>For {{ user.email }}</p>
+
+{% if saved %}<p class="success">Your settings are saved.</p>{% endif %}
+{% if errors %}
+<ul class="error">{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>
+{% endif %}
+
+<form method="post">
+  <section>
+    <h2>1. Forward your email</h2>
+    {% if works %}
+    <p class="success">Forwarding works. Percy has received your emails.</p>
+    {% else %}
+    <p>Percy only sees the emails that you forward to {{ percy_address }}. Save this page first, then
+      follow our guide with pictures.</p>
+    {% endif %}
+    <p><a class="button" href="/settings/{{ user.token }}/forwarding" target="_blank">Show me how</a></p>
+    <label class="option"><input type="radio" name="mail_scope" value="all"
+      {% if values.mail_scope == "all" %}checked{% endif %}> Read everything I forward</label>
+    <label class="option"><input type="radio" name="mail_scope" value="selected"
+      {% if values.mail_scope == "selected" %}checked{% endif %}> Read only these senders</label>
+    <label for="allowed_senders">Senders, one per line</label>
+    <textarea id="allowed_senders" name="allowed_senders" rows="3"
+      placeholder="dean@thws.de&#10;@thws.de">{{ values.allowed_senders }}</textarea>
+  </section>
+
+  <section>
+    <h2>2. Digest times</h2>
+    <p>When do you want your summary? You can choose up to three times.</p>
+    <div class="row">
+      {% for time in times %}
+      <input type="time" name="digest_time" value="{{ time }}" aria-label="Digest time {{ loop.index }}">
+      {% endfor %}
+    </div>
+  </section>
+
+  <section>
+    <h2>3. What is urgent for you?</h2>
+    <label for="urgency_rules">Describe it in your own words (optional)</label>
+    <textarea id="urgency_rules" name="urgency_rules" rows="3" maxlength="1000"
+      placeholder="Anything from the dean or about today's exams is urgent.">{{ values.urgency_rules }}</textarea>
+  </section>
+
+  <section>
+    <h2>4. Notifications</h2>
+    <label class="option"><input type="radio" name="channel" value="telegram"
+      {% if values.channel == "telegram" %}checked{% endif %}> Telegram</label>
+    {% if user.telegram_chat_id %}
+    <p class="hint">Telegram is connected.</p>
+    {% elif telegram_link %}
+    <p class="hint"><a href="{{ telegram_link }}" target="_blank" rel="noreferrer">Open the Percy bot</a>
+      and press Start. Until then, Percy writes to you by email.</p>
+    {% endif %}
+    <label class="option"><input type="radio" name="channel" value="email"
+      {% if values.channel == "email" %}checked{% endif %}> Email</label>
+
+    <h3>Quiet hours (optional)</h3>
+    <p>Percy holds back urgent alerts in this time and sends them afterwards.</p>
+    <div class="row">
+      <input type="time" name="quiet_start" value="{{ values.quiet_start }}" aria-label="Quiet hours start">
+      <span>to</span>
+      <input type="time" name="quiet_end" value="{{ values.quiet_end }}" aria-label="Quiet hours end">
+    </div>
+  </section>
+
+  <section>
+    <h2>5. Google Calendar</h2>
+    {% if calendar_address %}
+    {% if values.use_calendar and not errors %}
+    <p class="success">Your calendar is connected.</p>
+    {% else %}
+    <p>Share your calendar with Percy first, then tick the boxes and save.</p>
+    {% endif %}
+    <p><a class="button" href="/settings/{{ user.token }}/calendar" target="_blank">Show me how</a></p>
+    <label class="option"><input type="checkbox" name="use_calendar" value="true"
+      {% if values.use_calendar %}checked{% endif %}> Add dates from my emails to my calendar</label>
+    <label class="option"><input type="checkbox" name="auto_meetings" value="true"
+      {% if values.auto_meetings %}checked{% endif %}> Arrange meetings for me</label>
+    <p class="hint">When someone asks for a meeting, Percy finds your free times and lets the
+      others vote. Then it asks you. If you do not answer within 24 hours, Percy books the meeting.</p>
+    {% else %}
+    <p class="hint">Google Calendar is not available on this Percy server yet.</p>
+    {% endif %}
+  </section>
+
+  <button>Save settings</button>
+</form>
+
+<section>
+  <h2>Your data</h2>
+  <p>Percy never stores the text of your emails. It keeps sender, subject and a short summary for
+    {{ keep_days }} days. The emails are read by a language model on our own computer. The mail itself
+    stays in Percy's Gmail inbox, and alerts and digests pass through the app you chose.</p>
+  <form method="post" action="/settings/{{ user.token }}/delete"
+        onsubmit="return confirm('Delete your settings and all summaries?')">
+    <button class="danger">Delete my account</button>
+  </form>
+</section>
+{% endblock %}

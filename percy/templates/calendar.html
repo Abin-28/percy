@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Connect Google Calendar{% endblock %}
+{% block content %}
+<h1>Connect Google Calendar</h1>
+<p>You share your calendar with Percy, as you would share it with a colleague. Percy never sees your
+  Google password, and you can stop sharing at any time. This takes about three minutes and only works
+  in a computer's browser.</p>
+
+<section>
+  <h2>1. Copy Percy's calendar address</h2>
+  <p class="address" id="address">{{ calendar_address }}</p>
+  <button type="button" id="copy">Copy address</button>
+  <p class="hint">This is not the address to which you forward your email.</p>
+</section>
+
+<section>
+  <h2>2. Open your calendar settings</h2>
+  <p><a class="button" href="https://calendar.google.com/calendar/?authuser={{ user.email|urlencode }}"
+        target="_blank" rel="noreferrer">Open Google Calendar</a></p>
+  <p>Check that Google shows the account <strong>{{ user.email }}</strong>. On the left, under
+    <strong>My calendars</strong>, move the mouse over the first calendar. It has your name. Click the
+    <strong>three dots</strong>, then <strong>Settings and sharing</strong>.</p>
+  <div class="picture" role="img" aria-label="Your own calendar under My calendars, the three dots next to it, and the entry Settings and sharing">
+    <span>&#9745; Your name</span> <span class="click-here">&#8942;</span> <span>then</span>
+    <span class="fake-button click-here">Settings and sharing</span>
+  </div>
+</section>
+
+<section>
+  <h2>3. Share it with Percy</h2>
+  <p>Scroll down to <strong>Share with specific people or groups</strong> and click
+    <strong>Add people and groups</strong>.</p>
+  <div class="picture" role="img" aria-label="The button Add people and groups">
+    <span class="fake-button click-here">+ Add people and groups</span>
+  </div>
+  <p>Paste Percy's calendar address. Under <strong>Permissions</strong>, choose
+    <strong>Make changes (see private events as free/busy)</strong>. Then click
+    <strong>Send</strong>.</p>
+  <div class="picture" role="img" aria-label="Percy's calendar address, the permission Make changes (see private events as free/busy), and the button Send">
+    <span class="fake-input">{{ calendar_address }}</span>
+    <span class="fake-button click-here">Make changes (see private events as free/busy) &#9662;</span>
+    <span class="fake-button click-here">Send</span>
+  </div>
+  <p class="hint">With this choice, Percy can add meetings but cannot read your private events. It only
+    sees that you are busy. The two "See ..." choices are not enough.</p>
+</section>
+
+<section>
+  <h2>4. Check it</h2>
+  {% if works %}
+  <p class="success">Percy can open your calendar.</p>
+  {% else %}
+  <p class="waiting">Percy cannot open your calendar yet. After sharing, wait a minute and check again.</p>
+  {% endif %}
+  <p><a class="button" href="">Check again</a></p>
+</section>
+
+<section>
+  <h2>5. Switch it on</h2>
+  <p>Go back to your settings, tick what Percy may do, and click <strong>Save settings</strong>.</p>
+  <div class="picture" role="img" aria-label="The two boxes in the settings: Add dates from my emails to my calendar, and Arrange meetings for me">
+    <span class="fake-option click-here">&#9745; Add dates from my emails to my calendar</span>
+    <span class="fake-option click-here">&#9745; Arrange meetings for me</span>
+  </div>
+  <p><a class="button" href="/settings/{{ user.token }}">Back to your settings</a></p>
+</section>
+
+<script src="/static/copy.js"></script>
+{% endblock %}

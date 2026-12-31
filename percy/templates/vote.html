@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Choose a time{% endblock %}
+{% block content %}
+<h1>Choose a time</h1>
+<p>Meeting: <strong>{{ title }}</strong></p>
+<form method="post">
+  {% for slot in slots %}
+  <label class="option">
+    <input type="radio" name="choice" value="{{ loop.index0 }}" required
+           {% if choice == loop.index0 %}checked{% endif %}> {{ slot }}
+  </label>
+  {% endfor %}
+  <button>Save my vote</button>
+</form>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your inbox, sorted.</h1>
+<p>Percy reads the emails you forward, tells you at once when something is urgent, and sends you a
+  short digest of the rest.</p>
+<form method="post" action="/">
+  <label for="email">Email address</label>
+  <input type="email" id="email" name="email" placeholder="you@example.com" required>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <button>Send me my link</button>
+</form>
+<p class="hint">New here? The link starts your setup. Already using Percy? It opens your settings.</p>
+{% endblock %}
