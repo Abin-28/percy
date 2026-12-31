@@ -54,8 +54,7 @@ Website (web.py): homepage --> email with a secret link --> settings page
 | `percy/polls.py` | Voting, approval, booking, invitations |
 | `percy/approvals.py` | Saves the user's yes or no |
 | `percy/web.py`, `templates/`, `static/` | The website |
-| `evaluation/` | Precision, recall and summary quality |
-| `dataset/` | 200 labelled test mails |
+| `dataset/` | 1,000 labelled mails for training and testing |
 | `tests/` | Automatic tests |
 
 ## How a meeting is arranged
@@ -343,19 +342,11 @@ restart Percy.
 | Percy cannot open the calendar | Check that the Google Calendar API is enabled and that the calendar is shared with a "Make changes" permission. Wait a minute and try again |
 | The settings link is lost | Enter the address on the homepage. Percy sends the same link again |
 
-## Evaluation
+## Dataset
 
-```
-python -m evaluation.evaluate                    all 200 mails
-python -m evaluation.evaluate --limit 20         quick look
-python -m evaluation.evaluate --no-attachments   shows what reading PDFs brings
-```
-
-The scores and all summaries are saved in `evaluation/results/`. How to rate the summaries is
-explained in `evaluation/summary_quality.py`.
-
-The labels of the real mails were drafted by an AI model. The team must check them before the
-numbers go into the paper.
+`dataset/` has 1,000 labelled emails: 697 for training, 103 for validation and 200 for the test. 710 are
+real mails from the public Enron archive and 290 are synthetic. An AI model drafted the labels, so the team
+must check at least the test mails in `label_check.csv`. Details are in `dataset/README.md`.
 
 ## Tests
 
