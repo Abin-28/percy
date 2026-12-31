@@ -1,0 +1,132 @@
+{
+  "model": "qwen3:1.7b",
+  "mails": 249,
+  "seconds_per_mail": 1.072289156626507,
+  "scheduling_accuracy": 0.6224899598393574,
+  "kinds": {
+    "all": {
+      "mails": 249,
+      "accuracy": 0.7068273092369478,
+      "macro_f1": 0.7082413211998652,
+      "labels": {
+        "urgent": {
+          "precision": 0.7014925373134329,
+          "recall": 0.7580645161290323,
+          "f1-score": 0.7286821705426356,
+          "support": 62.0
+        },
+        "action": {
+          "precision": 0.6190476190476191,
+          "recall": 0.6290322580645161,
+          "f1-score": 0.624,
+          "support": 62.0
+        },
+        "fyi": {
+          "precision": 0.6716417910447762,
+          "recall": 0.7258064516129032,
+          "f1-score": 0.6976744186046512,
+          "support": 62.0
+        },
+        "noise": {
+          "precision": 0.8653846153846154,
+          "recall": 0.7142857142857143,
+          "f1-score": 0.782608695652174,
+          "support": 63.0
+        }
+      }
+    },
+    "real": {
+      "mails": 143,
+      "accuracy": 0.6643356643356644,
+      "macro_f1": 0.6476346983375095,
+      "labels": {
+        "urgent": {
+          "precision": 0.4782608695652174,
+          "recall": 0.5238095238095238,
+          "f1-score": 0.5,
+          "support": 21.0
+        },
+        "action": {
+          "precision": 0.5952380952380952,
+          "recall": 0.6097560975609756,
+          "f1-score": 0.6024096385542169,
+          "support": 41.0
+        },
+        "fyi": {
+          "precision": 0.65,
+          "recall": 0.6341463414634146,
+          "f1-score": 0.6419753086419753,
+          "support": 41.0
+        },
+        "noise": {
+          "precision": 0.868421052631579,
+          "recall": 0.825,
+          "f1-score": 0.8461538461538461,
+          "support": 40.0
+        }
+      }
+    },
+    "synthetic": {
+      "mails": 58,
+      "accuracy": 0.8103448275862069,
+      "macro_f1": 0.7593653250773995,
+      "labels": {
+        "urgent": {
+          "precision": 0.8709677419354839,
+          "recall": 0.9310344827586207,
+          "f1-score": 0.9,
+          "support": 29.0
+        },
+        "action": {
+          "precision": 0.6,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.631578947368421,
+          "support": 9.0
+        },
+        "fyi": {
+          "precision": 0.7272727272727273,
+          "recall": 0.8888888888888888,
+          "f1-score": 0.8,
+          "support": 9.0
+        },
+        "noise": {
+          "precision": 1.0,
+          "recall": 0.5454545454545454,
+          "f1-score": 0.7058823529411765,
+          "support": 11.0
+        }
+      }
+    },
+    "with files": {
+      "mails": 48,
+      "accuracy": 0.7083333333333334,
+      "macro_f1": 0.7003416149068323,
+      "labels": {
+        "urgent": {
+          "precision": 0.6923076923076923,
+          "recall": 0.75,
+          "f1-score": 0.72,
+          "support": 12.0
+        },
+        "action": {
+          "precision": 0.7272727272727273,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.6956521739130435,
+          "support": 12.0
+        },
+        "fyi": {
+          "precision": 0.6875,
+          "recall": 0.9166666666666666,
+          "f1-score": 0.7857142857142857,
+          "support": 12.0
+        },
+        "noise": {
+          "precision": 0.75,
+          "recall": 0.5,
+          "f1-score": 0.6,
+          "support": 12.0
+        }
+      }
+    }
+  }
+}
