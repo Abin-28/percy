@@ -5,7 +5,6 @@ mailbox. Only delete_forwarded() does: it moves old forwarded mail to the bin.
 """
 import hashlib
 import imaplib
-import io
 import logging
 import re
 from dataclasses import dataclass
@@ -14,13 +13,13 @@ from email import message_from_bytes, policy
 from email.utils import getaddresses, parsedate_to_datetime
 from html.parser import HTMLParser
 
-from pypdf import PdfReader
-
-from . import config
+from . import attachments, config
 
 log = logging.getLogger(__name__)
 
-MAX_PDF_PAGES = 5
+MAX_ATTACHMENTS = 5
+MIN_PICTURE_BYTES = 5000  # smaller pictures are logos in signatures
+DEFAULT_NAMES = {"text/calendar": "invitation.ics", "application/pdf": "attachment.pdf"}  # files without a name
 ADDRESS = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 FORWARD_PREFIX = re.compile(r"^\s*(fwd?|wg)\s*:\s*", re.I)
 ORIGINAL_SENDER = re.compile(rf"^\W*(?:From|Von)\s*:.*?({ADDRESS.pattern})", re.I | re.M)
@@ -36,7 +35,7 @@ class Mail:
     subject: str
     received_at: datetime
     body: str
-    attachment_text: str    # text of PDF and calendar attachments
+    attachment_text: str    # text of all attached files
 
 
 def _open_inbox(readonly: bool = True) -> imaplib.IMAP4_SSL:
@@ -180,21 +179,14 @@ def _part_text(part) -> str:
 def _attachment_text(message) -> str:
     texts = []
     for part in message.walk():
-        name = (part.get_filename() or "").lower()
-        if part.get_content_type() == "application/pdf" or name.endswith(".pdf"):
-            texts.append(pdf_to_text(part.get_payload(decode=True) or b""))
-        elif part.get_content_type() == "text/calendar":
-            texts.append(_part_text(part))
-    return "\n".join(texts).strip()
-
-
-def pdf_to_text(data: bytes) -> str:
-    try:
-        pages = PdfReader(io.BytesIO(data)).pages[:MAX_PDF_PAGES]
-        return "\n".join(page.extract_text() for page in pages)
-    except Exception as error:  # broken or password-protected PDF
-        log.warning("Could not read a PDF attachment (%s)", type(error).__name__)
-        return ""
+        name = part.get_filename() or DEFAULT_NAMES.get(part.get_content_type())
+        if not name or part.is_multipart():
+            continue
+        data = part.get_payload(decode=True) or b""
+        if part.get_content_maintype() == "image" and len(data) < MIN_PICTURE_BYTES:
+            continue
+        texts.append(attachments.read(name, data))
+    return "\n\n".join(texts[:MAX_ATTACHMENTS])
 
 
 class _TextCollector(HTMLParser):
