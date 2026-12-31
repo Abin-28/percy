@@ -56,6 +56,7 @@ Website (web.py): homepage --> email with a secret link --> settings page
 | `percy/approvals.py` | Saves the user's yes or no |
 | `percy/web.py`, `templates/`, `static/` | The website |
 | `evaluation/` | Tests a model and compares the results |
+| `training/` | Trains `qwen3:1.7b` with LoRA |
 | `dataset/` | 1,120 labelled mails for training and testing |
 | `tests/` | Automatic tests |
 
@@ -360,6 +361,19 @@ python -m evaluation.compare                       one table with all saved resu
 
 The scores are shown for all mails, and separately for real, synthetic and attachment mails. The most important number
 is **urgent recall**: how many of the urgent mails were found. Every answer is saved in `evaluation/results/`.
+
+## Training with LoRA
+
+LoRA adds a small trained part to a model. We train the smallest model, `qwen3:1.7b`, and compare it with bigger
+models that are not trained. The laptop is too small for the training, so it runs on Google Colab (free).
+
+1. Laptop: `python -m training.prepare` creates `training/percy_training.zip`. The test mails are not in it.
+2. Browser: open https://colab.research.google.com, choose **File > Upload notebook** and select
+   `training/percy_lora.ipynb`. Follow the steps in the notebook. At the end, it downloads `percy-1.7b.gguf`.
+3. Laptop: put this file into `training/` and run `python -m training.install`. Ollama then has the model `percy-1.7b`.
+4. Laptop: `python -m evaluation.evaluate --model percy-1.7b`, then `python -m evaluation.compare`.
+
+To use the trained model in Percy, set `OLLAMA_MODEL=percy-1.7b` in `.env`.
 
 ## Tests
 
