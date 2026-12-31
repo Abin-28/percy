@@ -1,0 +1,339 @@
+# Percy
+
+Percy is an email assistant for university staff. Users forward their mail to Percy's mailbox.
+Percy sorts every mail, sends urgent ones to the user's phone at once, and summarises the rest in
+a digest at the times the user has chosen. It can also add dates to Google Calendar and arrange
+meetings.
+
+MAI Project Module, WS 26/27. Team: Abin, Harshavardini, Anshu.
+Supervisor: Prof. Dr. Ivan P. Yamshchikov.
+
+For now everything runs on Gmail, because we have no access to the THWS Outlook system. Use test
+accounts and test mail only.
+
+## How it works
+
+```
+User's Gmail --forwards--> Percy's Gmail --> worker.py --> llm.py (urgent / action / fyi / noise)
+                                                 |
+          +------------------+-------------------+------------------+
+          |                  |                                      |
+      alerts.py          digest.py                             meetings.py
+   urgent: at once    at the chosen times            dates to Google Calendar, voting links
+          |                  |
+          +---- notify.py ---+--> Telegram or email
+
+Website (web.py): homepage --> email with a secret link --> settings page
+```
+
+1. `python run.py invite` emails the homepage link to staff members.
+2. The user enters an email address. New and existing users get their personal link by email.
+3. The user forwards mail to Percy's address. All users share this one address. Percy finds out
+   whose mail it is from the forwarding headers, or from the sender if a mail was forwarded by hand.
+4. Every minute Percy reads new mail (up to 100 at a time) and handles it.
+
+## Files
+
+| File | Job |
+|---|---|
+| `run.py` | Starts Percy; also `check` and `invite` |
+| `percy/config.py` | Settings from the `.env` file |
+| `percy/database.py` | SQLite tables and helpers |
+| `percy/users.py` | Users and their secret links |
+| `percy/mailbox.py` | Reads Gmail (IMAP), including PDF and calendar attachments |
+| `percy/mailer.py` | Sends mail (SMTP) |
+| `percy/llm.py` | Prompts and answers of the local model |
+| `percy/dates.py` | Turns words such as "next Friday, 2 pm" into a date and time |
+| `percy/worker.py` | The background loop that connects everything |
+| `percy/alerts.py` | Urgent alerts and quiet hours |
+| `percy/digest.py` | Digests |
+| `percy/notify.py` | Sends messages by Telegram or email |
+| `percy/telegram_bot.py` | Reacts to Start and to the approval buttons |
+| `percy/google_calendar.py` | Free times and new events |
+| `percy/meetings.py` | Calendar entries, meeting requests, free times |
+| `percy/polls.py` | Voting, approval, booking, invitations |
+| `percy/approvals.py` | Saves the user's yes or no |
+| `percy/web.py`, `templates/`, `static/` | The website |
+| `evaluation/` | Precision, recall and summary quality |
+| `dataset/` | 200 labelled test mails |
+| `tests/` | Automatic tests |
+
+## How a meeting is arranged
+
+Example: a student writes to the professor "Could we meet about my thesis?" and puts a colleague in Cc.
+
+1. Percy finds up to six free times in the professor's calendar: one in the morning and one in the
+   afternoon per day.
+2. The student and the colleague each get their own voting link. Percy only invites people whose address
+   is in From, To or Cc. A name in the text is not enough.
+3. The vote ends when everybody has voted. People in Cc have 24 hours after all others have voted. After
+   48 hours the vote ends in any case.
+4. The time with the most votes wins. In a tie, the choice of the sender wins.
+5. Percy asks the professor for **approval**, with buttons in Telegram or with a link. If the professor
+   does not answer within 24 hours, Percy books the meeting. If the professor declines, the others get
+   an email.
+6. Percy adds the meeting to the professor's calendar and sends an invitation to everybody else.
+
+If all people use Percy with a connected calendar, there is no vote: Percy takes the first time at which
+all are free and only asks for the approval. Urgent mails never start a poll.
+
+## Setup guide
+
+Follow the parts in order. They take about an hour.
+
+You need three email addresses:
+
+| Role | Example | What it is for |
+|---|---|---|
+| Percy | `percy.thws.test@gmail.com` | A new Gmail account that belongs to Percy |
+| Professor | a second Gmail account | The test user who forwards mail to Percy |
+| Sender | any address | Sends the test mails to the professor |
+
+> **For the team:** only one person may run Percy with the same Gmail account and Telegram bot at
+> the same time. Two running copies would both handle every mail and take each other's Telegram
+> messages. To run your own copy, create your own Percy Gmail account and your own bot.
+
+### 1. Percy's Gmail account
+
+1. Create a new Gmail account. Do not use a private one.
+2. Signed in as Percy, open https://myaccount.google.com/signinoptions/twosv and turn on
+   **2-Step Verification**. Finish all steps until the page says that it is on.
+3. Open https://myaccount.google.com/apppasswords, enter the name `Percy`, and click **Create**.
+4. Copy the 16 letters. Google shows them only once, but you can always create new ones.
+
+An app password is a separate password for one program. Percy uses it to read and send mail, so your
+normal Google password is never in our code.
+
+*"The setting you are looking for is not available"?* 2-Step Verification is not completely on yet,
+or it only uses a passkey or security key. Add a phone number or an authenticator app, sign out and
+in again, and open the page again.
+
+### 2. Telegram bot
+
+1. In Telegram, search for **@BotFather** (with the blue tick) and press **Start**.
+2. Send `/newbot`.
+3. Enter a name, for example `Percy`, and then a username that ends in `bot`, for example
+   `percy_thws_bot`.
+4. Copy the long token that BotFather sends you.
+
+### 3. Install the programs
+
+1. Install Python 3.10 or newer from https://www.python.org/downloads.
+2. Install Ollama from https://ollama.com/download and open it.
+3. Open a terminal in the project folder: open the folder in File Explorer, click the address bar,
+   type `cmd` and press Enter. The terminal in VS Code works too.
+4. Run these commands one by one:
+
+```
+python --version
+python -m pip install -r requirements.txt
+ollama pull qwen3:1.7b
+```
+
+### 4. The .env file
+
+The `.env` file holds the passwords. It is never uploaded to GitHub, so everybody creates their own:
+
+```
+copy .env.example .env
+notepad .env
+```
+
+Fill in these four lines, leave the rest as it is, and save:
+
+```
+PERCY_EMAIL=percy.thws.test@gmail.com
+PERCY_APP_PASSWORD=the 16 letters from part 1
+TELEGRAM_BOT_TOKEN=the token from part 2
+TELEGRAM_BOT_NAME=percy_thws_bot
+```
+
+`TELEGRAM_BOT_NAME` is the username, not the display name. Never send this file, or a screenshot of
+it, to anybody.
+
+### 5. Check and start
+
+```
+python run.py check
+```
+
+The first four lines must say OK. Google Calendar follows in part 8:
+
+```
+[ OK ] Read Percy's Gmail
+[ OK ] Send with Percy's Gmail
+[ OK ] Language model qwen3:1.7b
+[ OK ] Telegram bot
+[ -- ] Google Calendar key: not configured
+```
+
+A yellow warning about `ARC4` is harmless. Now start Percy and keep the window open:
+
+```
+python run.py
+```
+
+Percy is running if the window says `Percy checks for new mail every 60 seconds` and
+http://127.0.0.1:8000 opens in the browser. `Ctrl+C` stops it. Restart Percy after every change to
+the code or to `.env`.
+
+On its very first start, Percy ignores the mail that is already in its inbox. Wait about a minute
+before you continue.
+
+### 6. Sign up the professor
+
+1. Open http://127.0.0.1:8000, enter the professor's address, and click **Send me my link**.
+2. Open the link in the email "Set up Percy" on the same computer. Look in the spam folder if the
+   email is not there.
+3. Choose the digest times and **Telegram**, and click **Save settings**.
+4. Click **Open the Percy bot** and press **Start**. "Percy is connected" arrives within a minute.
+   Until then, Percy writes by email.
+5. Click **Show me how** and follow the guide with pictures. In short:
+   1. In the professor's Gmail, click the **gear icon > See all settings > Forwarding and POP/IMAP**.
+   2. Click **Add a forwarding address** and enter Percy's address.
+   3. Percy sends an email with Google's confirmation link. Open it and click **Confirm**. This only
+      gives the permission.
+   4. Open the same settings again, select **Forward a copy of incoming mail to** Percy, and click
+      **Save Changes**. This switches the forwarding on.
+
+Gmail now shows a bar that says "You are forwarding your email to ...". Only new mail is forwarded.
+
+**Choosing senders.** There are two ways, and a user needs at most one of them:
+
+- *Read only these senders* on Percy's settings page is easy. The other mail still arrives in
+  Percy's Gmail, but Percy skips it.
+- A *Gmail filter* is more private, because the other mail never leaves the user's account.
+
+### 7. Test it
+
+Send these mails from the third address to the professor. Percy looks for new mail every minute.
+
+| Subject and text | What should happen |
+|---|---|
+| **Exam room changed.** The exam in 20 minutes moved to room B2. Students are waiting. | Telegram alert at once |
+| **Thesis draft.** Please send me your comments on my draft by next Friday. | Digest: ACTION NEEDED |
+| **New library books.** The library has added 40 new e-books to its catalogue. | Digest: FOR YOUR INFORMATION |
+
+The window shows a line such as `Sorted one mail for user 1: urgent` for every mail. To see the
+digest soon, set a digest time a few minutes from now on the settings page.
+
+### 8. Google Calendar
+
+Percy uses a "service account", a kind of robot account with its own email address. Users share their
+calendar with this address, so Percy never sees their Google password. It costs nothing and needs no
+payment details.
+
+**Once, by the person who runs Percy** (signed in with Percy's Gmail account):
+
+1. Open https://console.cloud.google.com and accept the terms. Do **not** click "Start free" or "Try
+   for free". The trial is not needed.
+2. Create a project: click **Select a project** at the top left, then **New project**. Name it `percy`
+   and click **Create**. Click **Select a project** again and choose `percy`.
+3. Turn on the calendar: type `Google Calendar API` in the search bar, open it, and click **Enable**.
+4. Create the robot account: type `Service Accounts` in the search bar and open it. Click **Create
+   service account**, enter the name `percy`, and click **Create and close**. If Google says that the
+   ID is too short, enter `percy-thws` as the ID. The optional steps are not needed.
+5. Download its key: click the new account in the list, open the tab **Keys**, and click **Add key >
+   Create new key > JSON > Create**. A file is downloaded.
+6. Rename the file to `google_key.json` and move it into the project folder, next to `run.py`. Windows
+   may hide the ending, so check in VS Code that it is not called `google_key.json.json`.
+7. Stop Percy with `Ctrl+C` and run `python run.py check`. The last line must say
+   `[ OK ] Google Calendar key`. Then start Percy again.
+
+The key works like a password. Never share it. Git ignores it.
+
+**Every user** (here: the professor):
+
+1. On the settings page, click **Show me how** in section 5 and follow the guide with pictures. In
+   short:
+   1. Open Google Calendar with the same address with which you signed up at Percy.
+   2. Under **My calendars**, click the three dots next to your own calendar, then **Settings and
+      sharing**.
+   3. Under **Share with specific people or groups**, add the address from the guide. It ends in
+      `gserviceaccount.com`. Choose **Make changes (see private events as
+      free/busy)** and click **Send**. The "See ..." choices are not enough.
+2. Click **Check again** in the guide until it says "Percy can open your calendar".
+3. Back on the settings page, tick both boxes in section 5 and save.
+
+Then test it:
+
+| Subject and text | What should happen |
+|---|---|
+| **Faculty board meeting.** The faculty board meets on (a future date) at 14:00 in room H.1.5. | The meeting is in the calendar |
+| **Thesis meeting.** Could we meet in the next two weeks to talk about my thesis? | The sender gets a voting link. After the vote, Percy asks the professor for approval |
+
+### Phones and other testers
+
+http://127.0.0.1:8000 only works on the computer on which Percy runs, and so do the settings and
+voting links. For phones and other testers, open a tunnel, for example with
+`cloudflared tunnel --url http://127.0.0.1:8000`. Enter its address as `PUBLIC_URL` in `.env` and
+restart Percy.
+
+### If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| Gmail `[FAIL]` | Use the app password, not the normal Gmail password |
+| Language model `[FAIL]` | Open Ollama and run `ollama pull qwen3:1.7b` again |
+| Telegram `[FAIL]` | Copy the token from BotFather again |
+| "Forwarding and POP/IMAP" cannot be found | You are in the settings of the browser. Use the gear icon inside Gmail |
+| No button "Add a forwarding address", only an empty text field | Click "Inbox" in Gmail and open the settings again with the gear icon |
+| `it was not forwarded by a Percy user` for a forwarded mail | The sign-up address and the forwarding address must be the same |
+| Nothing happens after a test mail | Look in Percy's Gmail. If the mail is in spam, mark it as "Not spam". If it is not there at all, the forwarding is off |
+| Alerts come by email instead of Telegram | Press Start in the bot through the link on the settings page |
+| `it was not forwarded by a Percy user`, for other mail | Normal: somebody wrote to Percy's own address directly, for example Google |
+| Percy cannot open the calendar | Check that the Google Calendar API is enabled and that the calendar is shared with a "Make changes" permission. Wait a minute and try again |
+| The settings link is lost | Enter the address on the homepage. Percy sends the same link again |
+
+## Evaluation
+
+```
+python -m evaluation.evaluate                    all 200 mails
+python -m evaluation.evaluate --limit 20         quick look
+python -m evaluation.evaluate --no-attachments   shows what reading PDFs brings
+```
+
+The scores and all summaries are saved in `evaluation/results/`. How to rate the summaries is
+explained in `evaluation/summary_quality.py`.
+
+The labels of the real mails were drafted by an AI model. The team must check them before the
+numbers go into the paper.
+
+## Tests
+
+```
+python -m pytest
+```
+
+The tests use fakes for Gmail, Telegram, Google and the language model.
+
+## Privacy and security
+
+- The language model runs on our own computer. Mail text is not sent to an AI company.
+- The text of mails is never stored in the database. Sender, subject and summary are deleted after
+  7 days (`KEEP_DAYS`). Users can delete everything on their settings page.
+- The mail itself stays in Percy's Gmail inbox, because Percy opens it read-only. Delete old mail
+  there by hand.
+- Alerts and digests pass through Telegram or Gmail, which are outside services.
+- Mail text is treated as data in every prompt. A mail can at most cause a wrong label or, if the
+  user allowed it, a calendar entry or a meeting poll.
+- Settings and voting links are secret and personal. Whoever has the link can use it.
+- `.env`, `google_key.json` and the database must never be committed.
+
+## Known limits
+
+- Users must sign up with exactly the address from which they forward.
+- The small model makes mistakes, and it needs a few seconds up to half a minute per mail on
+  our test laptop. Percy handles one mail after the other, so a large batch takes long.
+- Gmail may put a mail into the spam folder. Percy only reads the inbox.
+- If the date of an event is not clear, Percy adds nothing to the calendar. "Next Friday" always means the
+  coming Friday.
+- Meetings are 30 minutes long and offered from Monday to Friday, 9:00 to 17:00.
+- While a meeting poll is open, other mails with the same subject do not start a second poll. After it is
+  closed, a new mail does, but a reply ("Re: ...") does not.
+
+## Moving to Outlook later
+
+Only `mailbox.py` (read) and `mailer.py` (send) know about Gmail. To use Microsoft Graph, replace
+the functions in these two files, and check in which header Outlook names the user who redirected
+the mail (`_forwarded_by` in `mailbox.py`). The rest stays the same.
