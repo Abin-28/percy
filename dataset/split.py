@@ -1,11 +1,11 @@
-"""Split mails.jsonl into train.jsonl (700), validation.jsonl (100) and test.jsonl (200).
+"""Split mails.jsonl into train.jsonl, validation.jsonl and test.jsonl.
 
 Run from the project folder:
     python dataset/split.py
 
-Every part has the same share of each label, and of real and synthetic mails. Mails with the same
-"group" (same sender, same subject or nearly the same text) always stay together. Otherwise the
-test would contain mails that the model has almost seen in training.
+Every part has the same mix of labels, and of real, synthetic and attachment mails. Mails with the
+same "group" (same sender, nearly the same text, or a similar story) always stay together. Otherwise
+the test would contain mails that the model has almost seen in training.
 
 Corrections from label_check.csv are used too. A corrected mail stays in its part, so the three
 parts never mix.
@@ -19,6 +19,8 @@ from pathlib import Path
 FOLDER = Path(__file__).resolve().parent
 LABELS = ("urgent", "action", "fyi", "noise")
 SHARES = {"test": 0.2, "validation": 0.1, "train": 0.7}
+# There are fewer mails with attachments, so a bigger share is tested. Otherwise the score means little.
+SHARES_WITH_FILES = {"test": 0.4, "validation": 0.1, "train": 0.5}
 SEED = 42
 
 
@@ -37,8 +39,8 @@ def split(mails: list[dict]) -> dict[str, list[dict]]:
     """Put every group into the part that still needs its kinds of mail the most."""
     missing = {part: Counter() for part in SHARES}
     for kind, count in Counter(_kind(mail) for mail in mails).items():
-        for part, share in SHARES.items():
-            missing[part][kind] = count * share
+        for part in SHARES:
+            missing[part][kind] = count * _share(kind, part)
 
     groups = defaultdict(list)
     for mail in mails:
@@ -50,7 +52,7 @@ def split(mails: list[dict]) -> dict[str, list[dict]]:
     parts = {part: [] for part in SHARES}
     for group in ordered:
         def need(part: str) -> float:
-            return sum(missing[part][_kind(mail)] / SHARES[part] for mail in group)
+            return sum(missing[part][_kind(mail)] / _share(_kind(mail), part) for mail in group)
         best = max(SHARES, key=need)
         parts[best] += group
         missing[best].subtract(_kind(mail) for mail in group)
@@ -58,7 +60,11 @@ def split(mails: list[dict]) -> dict[str, list[dict]]:
 
 
 def _kind(mail: dict) -> tuple:
-    return mail["label"], mail["origin"]
+    return mail["label"], "with files" if mail["attachments"] else mail["origin"]
+
+
+def _share(kind: tuple, part: str) -> float:
+    return (SHARES_WITH_FILES if kind[1] == "with files" else SHARES)[part]
 
 
 def apply_corrections(mails: list[dict]) -> None:
