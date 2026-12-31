@@ -109,6 +109,19 @@ def test_failed_alert_is_tried_again(user, model, outside_world, monkeypatch):
     assert len(outside_world.telegrams) == 1
 
 
+@pytest.mark.parametrize("status, sent_by_email", [("delivered", False), ("failed", True)])
+def test_whatsapp_falls_back_to_email(user, model, outside_world, monkeypatch, status, sent_by_email):
+    users.update(user["id"], channel="whatsapp", whatsapp_number="+4915112345678")
+    monkeypatch.setattr(notify.time, "sleep", lambda seconds: None)
+    monkeypatch.setattr(notify, "_twilio", lambda method, path, data=None: {
+        "sid": "SM1", "status": "queued" if method == "POST" else status, "error_code": 63016})
+    model.label = "urgent"
+    worker.handle_mail(raw_mail(user))
+    alerts.send_alerts()
+    assert len(outside_world.mails) == sent_by_email
+    assert saved_mails()[0]["alerted"] == 1
+
+
 def test_mail_waits_while_the_model_is_down(user, model, monkeypatch):
     database.set_state("last_uid", 5)
     monkeypatch.setattr(mailbox, "read_new", lambda last: [(6, raw_mail(user))] if last < 6 else [])
@@ -256,6 +269,18 @@ def test_urgent_mail_never_starts_a_poll(user, model, outside_world):
     assert not outside_world.mails and not database.fetch_all("SELECT * FROM polls")
 
 
+def test_twilio_error_shows_the_reason(monkeypatch):
+    class Reply:
+        ok, status_code = False, 400
+
+        def json(self):
+            return {"message": "Not available on a trial account"}
+
+    monkeypatch.setattr(notify.requests, "request", lambda *args, **kwargs: Reply())
+    with pytest.raises(RuntimeError, match="400: Not available on a trial account"):
+        notify.check_twilio()
+
+
 def start_poll(user, model):
     model.scheduling = "request"
     worker.handle_mail(raw_mail(user, sender="anna@uni.de", subject="Meet?",
@@ -394,6 +419,7 @@ def test_telegram_button_books_at_once_and_only_once(user, model, outside_world,
 def test_check_command_runs(monkeypatch, capsys):
     monkeypatch.setattr(run.config, "PERCY_APP_PASSWORD", "")
     monkeypatch.setattr(run.config, "TELEGRAM_BOT_TOKEN", "x")
+    monkeypatch.setattr(run.config, "TWILIO_ACCOUNT_SID", "")
     monkeypatch.setattr(run.llm, "check_model", lambda: None)
     run.check()
     output = capsys.readouterr().out
@@ -443,6 +469,16 @@ def test_poll_mail_lists_everybody(user, model, outside_world):
     text = outside_world.mails[0][2]
     assert all(email in text for email in ("prof@gmail.com", "anna@uni.de", "ben@uni.de", "cc@uni.de"))
     assert "Is someone missing?" in text
+
+
+def test_whatsapp_example_uses_the_template(monkeypatch):
+    sent = []
+    monkeypatch.setattr(notify.time, "sleep", lambda seconds: None)
+    monkeypatch.setattr(config, "TWILIO_EXAMPLE_TEMPLATE", "HX1")
+    monkeypatch.setattr(notify, "_twilio", lambda method, path, data=None: sent.append(data) or {
+        "sid": "SM1", "status": "delivered"})
+    notify.send_whatsapp_example("+4915112345678")
+    assert sent[0]["ContentSid"] == "HX1" and "Body" not in sent[0]
 
 
 def test_wrong_votes_are_refused(user, model):
@@ -568,7 +604,7 @@ def test_link_is_not_sent_twice_in_a_minute(outside_world):
 
 @pytest.mark.parametrize("wrong", [
     {"digest_time": [""]}, {"digest_time": ["25:00"]}, {"channel": "fax"},
-    {"mail_scope": "selected"},
+    {"channel": "whatsapp", "whatsapp_number": "123"}, {"mail_scope": "selected"},
     {"quiet_start": "22:00"}, {"quiet_start": "22:00", "quiet_end": "22:00"},
     {"use_calendar": "true"},   # the calendar is not shared
 ])

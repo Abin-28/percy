@@ -22,9 +22,14 @@ PUBLIC_URL = os.getenv("PUBLIC_URL", "http://127.0.0.1:8000").rstrip("/")
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen3:1.7b")
 
-# Telegram
+# Telegram and WhatsApp
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_BOT_NAME = os.getenv("TELEGRAM_BOT_NAME", "").lstrip("@")
+TWILIO_ACCOUNT_SID = os.getenv("TWILIO_ACCOUNT_SID", "")
+TWILIO_AUTH_TOKEN = os.getenv("TWILIO_AUTH_TOKEN", "")
+TWILIO_WHATSAPP_FROM = os.getenv("TWILIO_WHATSAPP_FROM", "whatsapp:+14155238886")
+TWILIO_EXAMPLE_TEMPLATE = os.getenv("TWILIO_EXAMPLE_TEMPLATE", "").strip()
+TWILIO_JOIN_CODE = os.getenv("TWILIO_JOIN_CODE", "").strip()
 
 # Google Calendar
 GOOGLE_KEY_FILE = ROOT / os.getenv("GOOGLE_KEY_FILE", "google_key.json")

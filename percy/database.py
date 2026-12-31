@@ -19,8 +19,9 @@ CREATE TABLE IF NOT EXISTS users (
     urgency_rules    TEXT NOT NULL DEFAULT '',
     mail_scope       TEXT NOT NULL DEFAULT 'all',  -- all / selected
     allowed_senders  TEXT NOT NULL DEFAULT '',
-    channel          TEXT NOT NULL DEFAULT 'telegram',  -- telegram / email
+    channel          TEXT NOT NULL DEFAULT 'telegram',  -- telegram / whatsapp / email
     telegram_chat_id TEXT,
+    whatsapp_number  TEXT NOT NULL DEFAULT '',
     quiet_start      TEXT NOT NULL DEFAULT '',
     quiet_end        TEXT NOT NULL DEFAULT '',
     use_calendar     INTEGER NOT NULL DEFAULT 0,
@@ -86,7 +87,10 @@ def _connect():
 
 
 # Columns that were added later. A database from an older version gets them here.
-NEW_COLUMNS = {"polls": {"chosen": "INTEGER", "approval_token": "TEXT", "approve_until": "TEXT"}}
+NEW_COLUMNS = {
+    "polls": {"chosen": "INTEGER", "approval_token": "TEXT", "approve_until": "TEXT"},
+    "users": {"whatsapp_number": "TEXT NOT NULL DEFAULT ''"},
+}
 
 
 def create_tables() -> None:

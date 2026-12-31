@@ -13,6 +13,7 @@ log = logging.getLogger(__name__)
 
 PACKAGE = config.ROOT / "percy"
 TIME = re.compile(r"([01]\d|2[0-3]):[0-5]\d")
+PHONE = re.compile(r"\+\d{8,15}")
 
 app = FastAPI(title="Percy", docs_url=None, redoc_url=None, openapi_url=None)
 app.mount("/static", StaticFiles(directory=PACKAGE / "static"), name="static")
@@ -77,7 +78,7 @@ def save_settings(
         request: Request, token: str,
         digest_time: list[str] = Form([]), mail_scope: str = Form("all"),
         allowed_senders: str = Form(""), urgency_rules: str = Form(""),
-        channel: str = Form("telegram"),
+        channel: str = Form("telegram"), whatsapp_number: str = Form(""),
         quiet_start: str = Form(""), quiet_end: str = Form(""),
         use_calendar: bool = Form(False), auto_meetings: bool = Form(False)):
     user = users.find(token=token)
@@ -90,6 +91,7 @@ def save_settings(
         "allowed_senders": "\n".join(re.split(r"[\s,;]+", allowed_senders.strip().lower())),
         "urgency_rules": urgency_rules.strip()[:1000],
         "channel": channel,
+        "whatsapp_number": re.sub(r"[\s()/-]", "", whatsapp_number),
         "quiet_start": quiet_start,
         "quiet_end": quiet_end,
         "use_calendar": int(use_calendar),
@@ -146,6 +148,8 @@ def _settings_page(request, user, values: dict, errors=(), saved=False, status=2
         "percy_address": config.PERCY_EMAIL,
         "works": _forwarding_works(user),
         "telegram_link": notify.telegram_link(user),
+        "has_whatsapp": bool(config.TWILIO_ACCOUNT_SID),
+        "whatsapp_link": notify.whatsapp_link(),
         "calendar_address": google_calendar.percy_calendar_address(),
         "keep_days": config.KEEP_DAYS,
     }, status_code=status)
@@ -160,8 +164,10 @@ def _find_errors(user, values: dict) -> list[str]:
         errors.append("Please choose which emails Percy should read.")
     if values["mail_scope"] == "selected" and not values["allowed_senders"]:
         errors.append("Please enter at least one sender, or choose all emails.")
-    if values["channel"] not in ("telegram", "email"):
+    if values["channel"] not in ("telegram", "whatsapp", "email"):
         errors.append("Please choose where you want to be notified.")
+    if values["channel"] == "whatsapp" and not PHONE.fullmatch(values["whatsapp_number"]):
+        errors.append("Please enter your WhatsApp number with country code, like +4915112345678.")
     quiet = [values["quiet_start"], values["quiet_end"]]
     if any(quiet) and not all(TIME.fullmatch(time) for time in quiet):
         errors.append("Please enter both the start and the end of your quiet hours.")

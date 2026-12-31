@@ -3,6 +3,7 @@
     python run.py                       start the website, the mail worker and the Telegram bot
     python run.py check                 test every connection in the .env file
     python run.py invite a@b.de c@d.de  email the homepage link to staff members
+    python run.py whatsapp +4915112345  send a Twilio example text to test WhatsApp
 """
 import logging
 import sys
@@ -27,6 +28,7 @@ def check() -> None:
         ("Send with Percy's Gmail", mailer.check_login, config.PERCY_APP_PASSWORD),
         (f"Language model {config.OLLAMA_MODEL}", llm.check_model, True),
         ("Telegram bot", notify.check_telegram, config.TELEGRAM_BOT_TOKEN),
+        ("WhatsApp (Twilio)", notify.check_twilio, config.TWILIO_ACCOUNT_SID),
         ("Google Calendar key", google_calendar.percy_calendar_address, google_calendar.is_configured()),
     ]
     for name, test, is_configured in checks:
@@ -50,6 +52,17 @@ def invite(emails: list[str]) -> None:
         print(f"Invited {email}")
 
 
+def whatsapp(number: str) -> None:
+    if not config.TWILIO_ACCOUNT_SID or not config.TWILIO_EXAMPLE_TEMPLATE:
+        print("Please fill in TWILIO_ACCOUNT_SID and TWILIO_EXAMPLE_TEMPLATE in the .env file.")
+        return
+    try:
+        notify.send_whatsapp_example(number)
+        print("Twilio accepted the example text. Look at your phone.")
+    except Exception as error:
+        print(f"[FAIL] {error}")
+
+
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -60,5 +73,7 @@ if __name__ == "__main__":
         check()
     elif command == "invite" and arguments:
         invite(arguments)
+    elif command == "whatsapp" and len(arguments) == 1:
+        whatsapp(arguments[0])
     else:
         print(__doc__)

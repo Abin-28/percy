@@ -21,7 +21,7 @@ User's Gmail --forwards--> Percy's Gmail --> worker.py --> llm.py (urgent / acti
       alerts.py          digest.py                             meetings.py
    urgent: at once    at the chosen times            dates to Google Calendar, voting links
           |                  |
-          +---- notify.py ---+--> Telegram or email
+          +---- notify.py ---+--> Telegram, WhatsApp or email
 
 Website (web.py): homepage --> email with a secret link --> settings page
 ```
@@ -47,7 +47,7 @@ Website (web.py): homepage --> email with a secret link --> settings page
 | `percy/worker.py` | The background loop that connects everything |
 | `percy/alerts.py` | Urgent alerts and quiet hours |
 | `percy/digest.py` | Digests |
-| `percy/notify.py` | Sends messages by Telegram or email |
+| `percy/notify.py` | Sends messages by Telegram, WhatsApp or email |
 | `percy/telegram_bot.py` | Reacts to Start and to the approval buttons |
 | `percy/google_calendar.py` | Free times and new events |
 | `percy/meetings.py` | Calendar entries, meeting requests, free times |
@@ -79,7 +79,7 @@ all are free and only asks for the approval. Urgent mails never start a poll.
 
 ## Setup guide
 
-Follow the parts in order. They take about an hour.
+Follow parts 1 to 8 in order. They take about an hour. Only WhatsApp (part 9) is optional.
 
 You need three email addresses:
 
@@ -157,13 +157,14 @@ it, to anybody.
 python run.py check
 ```
 
-The first four lines must say OK. Google Calendar follows in part 8:
+The first four lines must say OK. Google Calendar follows in part 8, and WhatsApp is optional:
 
 ```
 [ OK ] Read Percy's Gmail
 [ OK ] Send with Percy's Gmail
 [ OK ] Language model qwen3:1.7b
 [ OK ] Telegram bot
+[ -- ] WhatsApp (Twilio): not configured
 [ -- ] Google Calendar key: not configured
 ```
 
@@ -262,6 +263,61 @@ Then test it:
 | **Faculty board meeting.** The faculty board meets on (a future date) at 14:00 in room H.1.5. | The meeting is in the calendar |
 | **Thesis meeting.** Could we meet in the next two weeks to talk about my thesis? | The sender gets a voting link. After the vote, Percy asks the professor for approval |
 
+### 9. WhatsApp (optional)
+
+You do not need this part: the project brief asks for Telegram *or* WhatsApp, and Telegram is free.
+
+Percy uses Twilio for WhatsApp. What works depends on the Twilio account:
+
+| | Limited trial (free, 30 days) | Paid account (at least $20) |
+|---|---|---|
+| Show that Percy can reach WhatsApp | Yes, with an example text from Twilio | Yes |
+| Real alerts and digests | **No**, own texts are refused with error 400 | Yes, but we have not tested it yet |
+
+**Set up the free trial**
+
+1. Sign up at https://www.twilio.com with **Start for free**. Confirm your email address and your mobile
+   number. No credit card is needed.
+2. Choose **Messaging** and **With code**. As the plan, choose **Limited trial**. "Full access" is
+   selected at first, but it is the paid plan.
+3. On the start page of the Twilio Console, scroll to **Try it out** and open **Send a WhatsApp
+   message**. Read the terms and accept them if you agree.
+4. The page shows Twilio's **WhatsApp number** and a **join message**, for example `join twilio-trial`.
+   Send this message to this number from your own WhatsApp and wait for the reply.
+5. Choose an example message and copy the `ContentSid` from its code example. It starts with `HX`.
+6. Go back to the start page. Copy the **Account SID**, then open **API keys & auth tokens** and copy
+   the **Auth Token**. The token is a password: never share it.
+7. Fill in these lines in `.env`. Write the number without spaces and keep `whatsapp:` in front:
+
+```
+TWILIO_ACCOUNT_SID=the Account SID, it starts with AC
+TWILIO_AUTH_TOKEN=the Auth Token
+TWILIO_WHATSAPP_FROM=whatsapp:+49...
+TWILIO_JOIN_CODE=join twilio-trial
+TWILIO_EXAMPLE_TEMPLATE=HX...
+```
+
+8. Run `python run.py check`. It must say `[ OK ] WhatsApp (Twilio)`.
+9. Send the example text to your own number:
+
+```
+python run.py whatsapp +49...
+```
+
+This shows that the connection works. The text comes from Twilio, not from an email.
+
+There are two numbers: **Twilio's number** sends the messages, and **your number** receives them.
+
+**With a paid account**
+
+Upgrade in the Twilio Console and check whether the WhatsApp number has changed. Restart Percy, choose
+**WhatsApp** on the settings page and enter your own number with country code.
+
+- WhatsApp lets Percy write only within 24 hours after the user last wrote to Twilio's number. This is a
+  time limit, not a waiting time.
+- If WhatsApp refuses a message, Percy sends it by email instead, so no alert is lost.
+- If `TWILIO_ACCOUNT_SID` is empty, the settings page does not offer WhatsApp.
+
 ### Phones and other testers
 
 http://127.0.0.1:8000 only works on the computer on which Percy runs, and so do the settings and
@@ -281,7 +337,7 @@ restart Percy.
 | `it was not forwarded by a Percy user` for a forwarded mail | The sign-up address and the forwarding address must be the same |
 | Nothing happens after a test mail | Look in Percy's Gmail. If the mail is in spam, mark it as "Not spam". If it is not there at all, the forwarding is off |
 | Alerts come by email instead of Telegram | Press Start in the bot through the link on the settings page |
-| `it was not forwarded by a Percy user`, for other mail | Normal: somebody wrote to Percy's own address directly, for example Google |
+| `it was not forwarded by a Percy user`, for other mail | Normal: somebody wrote to Percy's own address directly, for example Google or Twilio |
 | Percy cannot open the calendar | Check that the Google Calendar API is enabled and that the calendar is shared with a "Make changes" permission. Wait a minute and try again |
 | The settings link is lost | Enter the address on the homepage. Percy sends the same link again |
 
@@ -314,7 +370,7 @@ The tests use fakes for Gmail, Telegram, Google and the language model.
   7 days (`KEEP_DAYS`). Users can delete everything on their settings page.
 - The mail itself stays in Percy's Gmail inbox, because Percy opens it read-only. Delete old mail
   there by hand.
-- Alerts and digests pass through Telegram or Gmail, which are outside services.
+- Alerts and digests pass through Telegram, WhatsApp or Gmail, which are outside services.
 - Mail text is treated as data in every prompt. A mail can at most cause a wrong label or, if the
   user allowed it, a calendar entry or a meeting poll.
 - Settings and voting links are secret and personal. Whoever has the link can use it.

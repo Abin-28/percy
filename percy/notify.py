@@ -1,5 +1,7 @@
-"""Send messages to a user's phone (Telegram) or by email."""
+"""Send messages to a user's phone (Telegram or WhatsApp) or by email."""
 import logging
+import time
+from urllib.parse import quote
 
 import requests
 
@@ -8,6 +10,7 @@ from . import config, mailer
 log = logging.getLogger(__name__)
 
 TELEGRAM_LIMIT = 4000   # characters per message
+WHATSAPP_LIMIT = 1500
 
 
 def send(user, title: str, text: str) -> bool:
@@ -17,6 +20,8 @@ def send(user, title: str, text: str) -> bool:
         if user["channel"] == "telegram" and user["telegram_chat_id"]:
             for part in _split(message, TELEGRAM_LIMIT):
                 telegram("sendMessage", chat_id=user["telegram_chat_id"], text=part)
+        elif user["channel"] == "whatsapp" and user["whatsapp_number"]:
+            _whatsapp_or_email(user, title, text)
         else:  # email, or the chosen app is not connected yet
             mailer.send(user["email"], title, text)
         return True
@@ -72,3 +77,60 @@ def check_telegram() -> None:
         telegram("getMe")
     except requests.RequestException as error:
         raise RuntimeError(f"Telegram refused the bot token ({type(error).__name__})") from None
+
+
+# ---------------------------------------------------------------- WhatsApp
+
+def _whatsapp_or_email(user, title: str, text: str) -> None:
+    """WhatsApp refuses messages when the user has not written for a while. Then send an email."""
+    try:
+        for part in _split(f"{title}\n\n{text}", WHATSAPP_LIMIT):
+            _whatsapp(user["whatsapp_number"], Body=part)
+    except Exception as error:
+        log.warning("WhatsApp did not work for user %s (%s), sending an email", user["id"], error)
+        mailer.send(user["email"], title, f"{text}\n\n(Percy could not reach you on WhatsApp. "
+                                          "Please connect your phone again on your settings page.)")
+
+
+def send_whatsapp_example(number: str) -> None:
+    """Send one of Twilio's ready-made texts. A trial account cannot send anything else."""
+    _whatsapp(number, ContentSid=config.TWILIO_EXAMPLE_TEMPLATE)
+
+
+def _whatsapp(number: str, **content) -> None:
+    message = _twilio("POST", "/Messages.json", data={
+        "From": config.TWILIO_WHATSAPP_FROM, "To": f"whatsapp:{number}", **content})
+    # Twilio accepts every message first and only notices a moment later that it cannot deliver it.
+    for _ in range(4):
+        time.sleep(3)
+        message = _twilio("GET", f"/Messages/{message['sid']}.json")
+        if message["status"] in ("failed", "undelivered"):
+            raise RuntimeError(f"Twilio error {message['error_code']}")
+        if message["status"] in ("delivered", "read"):
+            return
+
+
+def _twilio(method: str, path: str, data: dict | None = None) -> dict:
+    account = config.TWILIO_ACCOUNT_SID
+    response = requests.request(
+        method, f"https://api.twilio.com/2010-04-01/Accounts/{account}{path}",
+        auth=(account, config.TWILIO_AUTH_TOKEN), data=data, timeout=20)
+    if not response.ok:
+        try:
+            reason = response.json()["message"]
+        except (ValueError, KeyError):
+            reason = "no reason given"
+        raise RuntimeError(f"Twilio error {response.status_code}: {reason}")
+    return response.json()
+
+
+def check_twilio() -> None:
+    _twilio("GET", ".json")
+
+
+def whatsapp_link() -> str:
+    """Opens WhatsApp with the join message for Twilio's test number (the "sandbox")."""
+    if not config.TWILIO_JOIN_CODE:
+        return ""
+    number = config.TWILIO_WHATSAPP_FROM.removeprefix("whatsapp:+")
+    return f"https://wa.me/{number}?text={quote(config.TWILIO_JOIN_CODE)}"

@@ -55,6 +55,17 @@
     <p class="hint"><a href="{{ telegram_link }}" target="_blank" rel="noreferrer">Open the Percy bot</a>
       and press Start. Until then, Percy writes to you by email.</p>
     {% endif %}
+    {% if has_whatsapp or values.channel == "whatsapp" %}
+    <label class="option"><input type="radio" name="channel" value="whatsapp"
+      {% if values.channel == "whatsapp" %}checked{% endif %}> WhatsApp</label>
+    <input type="tel" name="whatsapp_number" value="{{ values.whatsapp_number }}"
+      placeholder="+4915112345678" aria-label="WhatsApp number">
+    {% if whatsapp_link %}
+    <p class="hint">First <a href="{{ whatsapp_link }}" target="_blank" rel="noreferrer">open WhatsApp</a>
+      and send the prepared message to connect your phone. Send it again every day, because WhatsApp
+      only allows Percy to write to you for 24 hours. After that, Percy writes to you by email.</p>
+    {% endif %}
+    {% endif %}
     <label class="option"><input type="radio" name="channel" value="email"
       {% if values.channel == "email" %}checked{% endif %}> Email</label>
 
