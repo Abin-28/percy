@@ -12,6 +12,8 @@ env/
 .env
 .env.*
 *.env
+!.env.example
+google_key.json
 
 # Real or sensitive email data
 data/real/
@@ -36,4 +38,10 @@ dataset/*.tar.gz
 
 # Planning diagrams (Excalidraw source and its PNG export)
 *.excalidraw
-Untitled-2026-10-08-1955.png
+docs/plan.png
+
+# Databases contain personal data
+*.db
+*.db-journal
+
+.pytest_cache/
