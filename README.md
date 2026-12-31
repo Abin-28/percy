@@ -347,20 +347,8 @@ restart Percy.
 
 ## Dataset and evaluation
 
-`dataset/` has 1,120 labelled emails: 756 for training, 115 for validation and 249 for the test. 710 are
-real mails from the public Enron archive and 410 are synthetic, 120 of them with an attached file. An AI model
-drafted the labels, so the team must check at least the test mails in `label_check.csv`. Details are in
-`dataset/README.md`.
-
-```
-python -m evaluation.evaluate                      tests the model from the .env file
-python -m evaluation.evaluate --model qwen3:4b     tests another model
-python -m evaluation.evaluate --limit 20           a quick try with 20 mails
-python -m evaluation.compare                       one table with all saved results
-```
-
-The scores are shown for all mails, and separately for real, synthetic and attachment mails. The most important number
-is **urgent recall**: how many of the urgent mails were found. Every answer is saved in `evaluation/results/`.
+- [`dataset/README.md`](dataset/README.md): the 1,120 labelled mails, where they come from and how to check the labels.
+- [`evaluation/README.md`](evaluation/README.md): the commands to test a model, and all results so far.
 
 ## Training with LoRA
 
